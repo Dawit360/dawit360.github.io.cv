@@ -5,9 +5,6 @@ Welcome to my personal portfolio! I am Dawit Birhanu Mulu, an Accounting and Fin
 My goal is to combine finance and technology to develop practical solutions, automate business processes, and solve real-world problems.
 
 🌐 Live Portfolio
-
-Website: https://dawit360.github.io/
-
 GitHub: https://github.com/Dawit360
 
 👨‍💻 About Me
