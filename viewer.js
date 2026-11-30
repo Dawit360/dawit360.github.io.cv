@@ -1,171 +1,149 @@
 
-(function(){
-"use strict";
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b1020">
+<title>Certificate Viewer | Dawit360</title>
 
-const params = new URLSearchParams(location.search);
-const file = params.get("file");
-const requestedTitle = params.get("title");
-
-const container = document.getElementById("pdf-container");
-const loading = document.getElementById("loading");
-const errorBox = document.getElementById("error-message");
-const errorText = document.getElementById("error-text");
-const title = document.getElementById("document-title");
-const pageInfo = document.getElementById("page-info");
-
-const prev = document.getElementById("previous-page");
-const next = document.getElementById("next-page");
-const minus = document.getElementById("zoom-out");
-const plus = document.getElementById("zoom-in");
-const reset = document.getElementById("zoom-reset");
-const download = document.getElementById("download-link");
-
-const allowed = new Set([
-"Dawit_Birhanu_Mulu_CV.pdf",
-"BA_Accounting_and_Finance_Certificate.pdf",
-"Computer_Science_Certificate.pdf",
-"Advanced_Digital_Skills_Certificate.pdf",
-"Hackathon_Participation_Certificate.pdf",
-"Internship_Certificate.pdf",
-"Peachtree_Training_Certificate.pdf"
-]);
-
-let pdf = null;
-let pageNumber = 1;
-let zoom = 1;
-let busy = false;
-let queued = null;
-
-function fail(message){
- loading.style.display = "none";
- errorBox.style.display = "flex";
- errorText.textContent = message;
- [prev,next,minus,plus,reset].forEach(b=>b.disabled=true);
+<style>
+* {
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
 }
-
-function controls(){
- pageInfo.textContent = `Page ${pageNumber} / ${pdf.numPages}`;
- prev.disabled = pageNumber <= 1;
- next.disabled = pageNumber >= pdf.numPages;
- reset.textContent = `${Math.round(zoom*100)}%`;
+body {
+ font-family:Arial,sans-serif;
+ background:#0b1020;
+ color:#f2f6ff;
+ min-height:100vh;
 }
-
-async function renderPage(n){
- if(!pdf)return;
- if(busy){queued=n;return;}
- busy=true;
-
- try{
-  const page=await pdf.getPage(n);
-  const base=page.getViewport({scale:1});
-  const available=Math.max(260,container.clientWidth-20);
-  const fit=Math.min(1.5,available/base.width);
-  const viewport=page.getViewport({scale:fit*zoom});
-
-  const canvas=document.createElement("canvas");
-  const ctx=canvas.getContext("2d",{alpha:false});
-  const ratio=Math.min(devicePixelRatio||1,2);
-
-  canvas.className="pdf-page";
-  canvas.width=Math.floor(viewport.width*ratio);
-  canvas.height=Math.floor(viewport.height*ratio);
-  canvas.style.width=`${Math.floor(viewport.width)}px`;
-  canvas.style.height=`${Math.floor(viewport.height)}px`;
-
-  await page.render({
-   canvasContext:ctx,
-   viewport,
-   transform:ratio===1?null:[ratio,0,0,ratio,0,0]
-  }).promise;
-
-  const old=container.querySelector(".pdf-page");
-  if(old)old.remove();
-
-  container.appendChild(canvas);
-  pageNumber=n;
-  controls();
-
- }catch(e){
-  console.error(e);
-  fail("This PDF page could not be rendered. Please try again or download the file.");
- }finally{
-  busy=false;
-  if(queued!==null){
-   const q=queued;
-   queued=null;
-   renderPage(q);
-  }
- }
+header {
+ background:#121a2d;
+ padding:18px 5%;
+ border-bottom:1px solid rgba(0,234,255,.2);
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:12px;
 }
-
-if(!file||!allowed.has(file)){
- title.textContent="Invalid Document";
- fail("This file is not in the approved document list.");
- return;
+header h2 {
+ color:#00eaff;
+ font-size:20px;
 }
-
-if(!window.pdfjsLib){
- fail("The PDF viewer library did not load. Check your internet connection and refresh.");
- return;
+header a {
+ color:#00eaff;
+ text-decoration:none;
 }
+.container {
+ width:95%;
+ max-width:1100px;
+ margin:25px auto;
+}
+h1 {
+ font-size:22px;
+ margin-bottom:18px;
+ text-align:center;
+}
+.viewer {
+ background:#121a2d;
+ border:1px solid rgba(0,234,255,.2);
+ border-radius:10px;
+ padding:12px;
+ min-height:70vh;
+}
+#documentFrame {
+ width:100%;
+ height:75vh;
+ border:0;
+ background:white;
+}
+#documentImage {
+ display:none;
+ max-width:100%;
+ max-height:75vh;
+ height:auto;
+ margin:auto;
+ object-fit:contain;
+}
+.actions {
+ display:flex;
+ justify-content:center;
+ gap:12px;
+ flex-wrap:wrap;
+ margin-top:18px;
+}
+.btn {
+ padding:11px 18px;
+ border:1px solid #00eaff;
+ border-radius:6px;
+ color:#00eaff;
+ text-decoration:none;
+ font-weight:bold;
+}
+.btn.primary {
+ background:#00eaff;
+ color:#07111d;
+}
+#message {
+ text-align:center;
+ color:#a8b3c7;
+ padding:30px 10px;
+}
+footer {
+ text-align:center;
+ color:#a8b3c7;
+ padding:25px;
+ font-size:13px;
+}
+</style>
+</head>
 
-const shownTitle=requestedTitle||file.replace(/\.pdf$/i,"").replace(/_/g," ");
-title.textContent=shownTitle;
-document.title=shownTitle+" | Dawit Birhanu Mulu";
+<body>
 
-const url="./"+encodeURIComponent(file);
+<header>
+<h2>Dawit360</h2>
+<a href="./index.html#documents">← Back to Portfolio</a>
+</header>
 
-download.href=url;
-download.setAttribute("download",file);
+<main class="container">
 
-pdfjsLib.GlobalWorkerOptions.workerSrc=
-"https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+<h1 id="documentTitle">Document Viewer</h1>
 
-pdfjsLib.getDocument({url}).promise.then(doc=>{
- pdf=doc;
- loading.style.display="none";
- controls();
- return renderPage(1);
-}).catch(e=>{
- console.error(e);
- fail("PDF not found. Upload the file beside viewer.html and check that its filename matches exactly.");
-});
+<div class="viewer">
 
-prev.addEventListener("click",()=>{
- if(pdf&&pageNumber>1)renderPage(pageNumber-1);
-});
+<p id="message">Loading document...</p>
 
-next.addEventListener("click",()=>{
- if(pdf&&pageNumber<pdf.numPages)renderPage(pageNumber+1);
-});
+<iframe
+ id="documentFrame"
+ title="PDF Document Viewer"
+ style="display:none">
+</iframe>
 
-plus.addEventListener("click",()=>{
- if(pdf&&zoom<2.5){
-  zoom=Math.min(2.5,zoom+.15);
-  renderPage(pageNumber);
- }
-});
+<img
+ id="documentImage"
+ alt="Certificate">
 
-minus.addEventListener("click",()=>{
- if(pdf&&zoom>.55){
-  zoom=Math.max(.55,zoom-.15);
-  renderPage(pageNumber);
- }
-});
+</div>
 
-reset.addEventListener("click",()=>{
- if(pdf){
-  zoom=1;
-  renderPage(pageNumber);
- }
-});
+<div class="actions">
+<a id="downloadBtn" class="btn primary" href="#" download>
+Download Document
+</a>
 
-let timer;
-addEventListener("resize",()=>{
- clearTimeout(timer);
- timer=setTimeout(()=>{
-  if(pdf)renderPage(pageNumber);
- },180);
-});
+<a href="./index.html#documents" class="btn">
+Back to Portfolio
+</a>
+</div>
 
-})();
+</main>
+
+<footer>
+© <span id="year"></span> Dawit Birhanu Mulu · Dawit360
+</footer>
+
+<script src="./viewer.js"></script>
+
+</body>
+</html>
