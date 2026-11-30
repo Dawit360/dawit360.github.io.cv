@@ -86,7 +86,7 @@ footer {text-align:center;padding:24px;color:var(--muted);border-top:1px solid v
 <header>
 <div class="container navbar">
 <a class="logo" href="#home">Dawit360</a>
-<button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">☰</button>
+<button class="menu-btn" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false">☰</button>
 <ul class="nav-links" id="navLinks">
 <li><a href="#home">Home</a></li>
 <li><a href="#about">About</a></li>
@@ -101,13 +101,14 @@ footer {text-align:center;padding:24px;color:var(--muted);border-top:1px solid v
 </header>
 
 <main>
+
 <section class="hero" id="home">
 <div class="container hero-content">
 <div>
 <h1>Hello, I'm <span>Dawit Birhanu Mulu</span></h1>
 <p>Accounting and Finance professional with a Computer Science background, interested in financial technology, software development, Artificial Intelligence, Machine Learning, Data Engineering, and data-driven solutions.</p>
 <a href="#projects" class="btn primary">Explore My Projects</a>
-<a href="./Dawit_Birhanu_Mulu_CV.pdf" class="btn" target="_blank">View CV</a>
+<a href="./Dawit_Birhanu_Mulu_CV.pdf" class="btn" target="_blank" rel="noopener">View CV</a>
 <a href="./Dawit_Birhanu_Mulu_CV.pdf" class="btn" download>Download CV</a>
 </div>
 <div class="hero-image">
@@ -174,27 +175,79 @@ footer {text-align:center;padding:24px;color:var(--muted);border-top:1px solid v
 
 <section id="skills">
 <div class="container">
-<h2 class="section-title">Technical &amp; <span>Professional Skills</span></h2>
-<div class="skills">
-<span class="skill">Python</span>
-<span class="skill">Java</span>
-<span class="skill">C / C++ / C#</span>
-<span class="skill">SQL</span>
-<span class="skill">HTML / CSS / JavaScript</span>
-<span class="skill">Machine Learning</span>
-<span class="skill">Artificial Intelligence</span>
-<span class="skill">Data Analysis</span>
-<span class="skill">Data Engineering</span>
-<span class="skill">Excel</span>
-<span class="skill">VBA</span>
-<span class="skill">Financial Reporting</span>
-<span class="skill">Bookkeeping</span>
-<span class="skill">Bank Reconciliation</span>
-<span class="skill">VAT and Tax</span>
-<span class="skill">Peachtree</span>
-<span class="skill">Git and GitHub</span>
-<span class="skill">Flask</span>
-<span class="skill">Streamlit</span>
+<h2 class="section-title">My <span>Skills &amp; Expertise</span></h2>
+<div class="grid">
+
+<article class="card">
+<h3>Accounting &amp; Finance</h3>
+<ul>
+<li>Financial Accounting and Bookkeeping</li>
+<li>Financial Reporting and Analysis</li>
+<li>Bank Reconciliation</li>
+<li>Accounts Payable and Receivable</li>
+<li>VAT Reconciliation and Tax Declaration</li>
+<li>Payroll Processing</li>
+<li>Journal Entries and General Ledger</li>
+<li>Trial Balance and Financial Statements</li>
+<li>Auditing and Internal Controls</li>
+<li>IFRS Fundamentals</li>
+<li>Peachtree Accounting Software</li>
+<li>Microsoft Excel for Financial Analysis</li>
+</ul>
+</article>
+
+<article class="card">
+<h3>Computer Science &amp; Software Development</h3>
+<ul>
+<li>Python Programming</li>
+<li>Java Programming</li>
+<li>C, C++ and C#</li>
+<li>SQL and Database Fundamentals</li>
+<li>Data Structures and Algorithms</li>
+<li>Object-Oriented Programming</li>
+<li>HTML, CSS and JavaScript</li>
+<li>PHP Fundamentals</li>
+<li>Git and GitHub</li>
+<li>Flask Application Development</li>
+<li>Streamlit Application Development</li>
+<li>Software Development Fundamentals</li>
+</ul>
+</article>
+
+<article class="card">
+<h3>Artificial Intelligence &amp; Data Engineering</h3>
+<ul>
+<li>Artificial Intelligence Fundamentals</li>
+<li>Machine Learning Algorithms</li>
+<li>Data Preprocessing and Cleaning</li>
+<li>Feature Engineering</li>
+<li>Model Training and Evaluation</li>
+<li>Natural Language Processing (NLP)</li>
+<li>Data Analysis and Visualization</li>
+<li>Data Engineering Fundamentals</li>
+<li>Data Integration and Processing</li>
+<li>Predictive Modeling</li>
+<li>Python, Pandas and NumPy</li>
+<li>Scikit-learn</li>
+</ul>
+</article>
+
+<article class="card">
+<h3>Professional &amp; Digital Tools</h3>
+<ul>
+<li>Microsoft Excel and Advanced Formulas</li>
+<li>Excel Automation and VBA Fundamentals</li>
+<li>Google Colab</li>
+<li>Visual Studio Code</li>
+<li>GitHub and GitHub Pages</li>
+<li>Jupyter Notebook</li>
+<li>Google Workspace</li>
+<li>Financial Documentation</li>
+<li>Problem Solving and Analytical Thinking</li>
+<li>Technical Documentation</li>
+</ul>
+</article>
+
 </div>
 </div>
 </section>
@@ -211,7 +264,7 @@ footer {text-align:center;padding:24px;color:var(--muted);border-top:1px solid v
 <p>A financial automation application designed to compare bank statements with company records, identify matching transactions, detect discrepancies, and generate reconciliation reports.</p>
 <p><strong>Technologies:</strong> Python, Pandas, Excel, Gradio.</p>
 <div class="project-links">
-<a href="https://github.com/Dawit360/reconciliation-app" target="_blank">GitHub Repository ↗</a>
+<a href="https://github.com/Dawit360/reconciliation-app" target="_blank" rel="noopener">GitHub Repository ↗</a>
 </div>
 </article>
 
@@ -221,7 +274,7 @@ footer {text-align:center;padding:24px;color:var(--muted);border-top:1px solid v
 <p>A machine learning project that predicts house prices using data processing, model training, and a web-based application interface.</p>
 <p><strong>Technologies:</strong> Python, Machine Learning, Flask.</p>
 <div class="project-links">
-<a href="https://github.com/Dawit360/House-Price-prediction" target="_blank">GitHub Repository ↗</a>
+<a href="https://github.com/Dawit360/House-Price-prediction" target="_blank" rel="noopener">GitHub Repository ↗</a>
 </div>
 </article>
 
@@ -231,7 +284,7 @@ footer {text-align:center;padding:24px;color:var(--muted);border-top:1px solid v
 <p>A text classification project that identifies spam and normal messages using natural language processing and machine learning techniques.</p>
 <p><strong>Technologies:</strong> Python, TF-IDF, NLP, LinearSVC.</p>
 <div class="project-links">
-<a href="https://github.com/Dawit360/-Message-classification-app-spam-Normal-" target="_blank">GitHub Repository ↗</a>
+<a href="https://github.com/Dawit360/-Message-classification-app-spam-Normal-" target="_blank" rel="noopener">GitHub Repository ↗</a>
 </div>
 </article>
 
@@ -243,7 +296,7 @@ footer {text-align:center;padding:24px;color:var(--muted);border-top:1px solid v
 <p><strong>Dataset:</strong> 15,090 training observations covering five Ethiopian regions and five major crops: barley, maize, sorghum, teff, and wheat.</p>
 <p><strong>Technologies:</strong> Python, Pandas, NumPy, Scikit-learn, Machine Learning, Data Engineering, Streamlit.</p>
 <div class="project-links">
-<a href="https://nahom-abraham-jr.github.io/Crop_yield_forcast/" target="_blank">Live MVP Demo ↗</a>
+<a href="https://nahom-abraham-jr.github.io/Crop_yield_forcast/" target="_blank" rel="noopener">Live MVP Demo ↗</a>
 </div>
 </article>
 
@@ -256,19 +309,61 @@ footer {text-align:center;padding:24px;color:var(--muted);border-top:1px solid v
 <h2 class="section-title">My <span>Documents &amp; Certificates</span></h2>
 <div class="card documents">
 
-<div class="document-row"><span>📄 Curriculum Vitae</span><span class="doc-actions"><a href="./Dawit_Birhanu_Mulu_CV.pdf" target="_blank">View</a><a href="./Dawit_Birhanu_Mulu_CV.pdf" download>Download</a></span></div>
+<div class="document-row">
+<span>📄 Curriculum Vitae</span>
+<span class="doc-actions">
+<a href="./Dawit_Birhanu_Mulu_CV.pdf" target="_blank" rel="noopener">View</a>
+<a href="./Dawit_Birhanu_Mulu_CV.pdf" download>Download</a>
+</span>
+</div>
 
-<div class="document-row"><span>🎓 BA Accounting and Finance Certificate</span><span class="doc-actions"><a href="./viewer.html?file=BA_Accounting_and_Finance_Certificate.pdf&amp;title=BA%20Accounting%20and%20Finance%20Certificate">View</a><a href="./BA_Accounting_and_Finance_Certificate.pdf" download>Download</a></span></div>
+<div class="document-row">
+<span>🎓 BA Accounting and Finance Certificate</span>
+<span class="doc-actions">
+<a href="./viewer.html?file=BA_Accounting_and_Finance_Certificate.pdf&amp;title=BA%20Accounting%20and%20Finance%20Certificate">View</a>
+<a href="./BA_Accounting_and_Finance_Certificate.pdf" download>Download</a>
+</span>
+</div>
 
-<div class="document-row"><span>🎓 Computer Science Certificate</span><span class="doc-actions"><a href="./viewer.html?file=Computer_Science_Certificate.pdf&amp;title=Computer%20Science%20Certificate">View</a><a href="./Computer_Science_Certificate.pdf" download>Download</a></span></div>
+<div class="document-row">
+<span>🎓 Computer Science Certificate</span>
+<span class="doc-actions">
+<a href="./viewer.html?file=Computer_Science_Certificate.pdf&amp;title=Computer%20Science%20Certificate">View</a>
+<a href="./Computer_Science_Certificate.pdf" download>Download</a>
+</span>
+</div>
 
-<div class="document-row"><span>🏅 Advanced Digital Skills Certificate</span><span class="doc-actions"><a href="./viewer.html?file=Advanced_Digital_Skills_Certificate.pdf&amp;title=Advanced%20Digital%20Skills%20Certificate">View</a><a href="./Advanced_Digital_Skills_Certificate.pdf" download>Download</a></span></div>
+<div class="document-row">
+<span>🏅 Advanced Digital Skills Certificate</span>
+<span class="doc-actions">
+<a href="./Advanced_Digital_Skills_Certificate.jpg" target="_blank" rel="noopener">View</a>
+<a href="./Advanced_Digital_Skills_Certificate.jpg" download>Download</a>
+</span>
+</div>
 
-<div class="document-row"><span>🏆 Hackathon Participation Certificate</span><span class="doc-actions"><a href="./viewer.html?file=Hackathon_Participation_Certificate.pdf&amp;title=Hackathon%20Participation%20Certificate">View</a><a href="./Hackathon_Participation_Certificate.pdf" download>Download</a></span></div>
+<div class="document-row">
+<span>🏆 Hackathon Participation Certificate</span>
+<span class="doc-actions">
+<a href="./Hackathon_Participation_Certificate.jpg" target="_blank" rel="noopener">View</a>
+<a href="./Hackathon_Participation_Certificate.jpg" download>Download</a>
+</span>
+</div>
 
-<div class="document-row"><span>📄 Internship Certificate</span><span class="doc-actions"><a href="./viewer.html?file=Internship_Certificate.pdf&amp;title=Internship%20Certificate">View</a><a href="./Internship_Certificate.pdf" download>Download</a></span></div>
+<div class="document-row">
+<span>📄 Internship Certificate</span>
+<span class="doc-actions">
+<a href="./viewer.html?file=Internship_Certificate.pdf&amp;title=Internship%20Certificate">View</a>
+<a href="./Internship_Certificate.pdf" download>Download</a>
+</span>
+</div>
 
-<div class="document-row"><span>📄 Peachtree Training Certificate</span><span class="doc-actions"><a href="./viewer.html?file=Peachtree_Training_Certificate.pdf&amp;title=Peachtree%20Training%20Certificate">View</a><a href="./Peachtree_Training_Certificate.pdf" download>Download</a></span></div>
+<div class="document-row">
+<span>📄 Peachtree Training Certificate</span>
+<span class="doc-actions">
+<a href="./viewer.html?file=Peachtree_Training_Certificate.pdf&amp;title=Peachtree%20Training%20Certificate">View</a>
+<a href="./Peachtree_Training_Certificate.pdf" download>Download</a>
+</span>
+</div>
 
 </div>
 </div>
@@ -283,12 +378,13 @@ footer {text-align:center;padding:24px;color:var(--muted);border-top:1px solid v
 <a class="contact-link" href="mailto:dawitbirahnu7799@gmail.com">✉ Email: dawitbirahnu7799@gmail.com</a>
 <a class="contact-link" href="tel:+251922513570">☎ 0922513570</a>
 <a class="contact-link" href="tel:+251930289797">☎ 0930289797</a>
-<a class="contact-link" href="https://github.com/Dawit360" target="_blank">GitHub</a>
-<a class="contact-link" href="https://t.me/YOUR_TELEGRAM_USERNAME" target="_blank">Telegram</a>
-<a class="contact-link" href="https://www.linkedin.com/in/YOUR_LINKEDIN_SLUG/" target="_blank">LinkedIn</a>
+<a class="contact-link" href="https://github.com/Dawit360" target="_blank" rel="noopener">GitHub</a>
+<a class="contact-link" href="https://t.me/YOUR_TELEGRAM_USERNAME" target="_blank" rel="noopener">Telegram</a>
+<a class="contact-link" href="https://www.linkedin.com/in/dawit-birhanu-943970335" target="_blank" rel="noopener">LinkedIn</a>
 </div>
 </div>
 </section>
+
 </main>
 
 <footer>© <span id="year"></span> Dawit Birhanu Mulu · Dawit360</footer>
