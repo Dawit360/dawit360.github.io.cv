@@ -1,95 +1,68 @@
 
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0b1020">
-<meta name="description" content="View and download portfolio documents and certificates.">
-<title>Document Viewer | Dawit360</title>
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0f19">
+<title>Document Viewer | Dawit Birhanu Mulu</title>
 <style>
-* {box-sizing:border-box;margin:0;padding:0}
-body {
-  font-family:Arial,sans-serif;
-  background:#0b1020;color:#f2f6ff;
-  min-height:100vh;line-height:1.6;
-}
-header {
-  background:#121a2d;padding:18px 5%;
-  border-bottom:1px solid rgba(0,234,255,.2);
-  display:flex;justify-content:space-between;
-  align-items:center;gap:12px;flex-wrap:wrap;
-}
-header h2 {color:#00eaff;font-size:20px}
-header a {color:#00eaff;text-decoration:none}
-.container {width:95%;max-width:1100px;margin:25px auto}
-h1 {font-size:22px;margin-bottom:18px;text-align:center}
-.viewer {
-  background:#121a2d;border:1px solid rgba(0,234,255,.2);
-  border-radius:10px;padding:12px;min-height:70vh;
-}
-#documentFrame {
-  display:none;width:100%;height:75vh;
-  border:0;background:white;border-radius:5px;
-}
-#documentImage {
-  display:none;max-width:100%;max-height:75vh;
-  height:auto;margin:auto;object-fit:contain;
-}
-#message {
-  text-align:center;color:#a8b3c7;padding:30px 10px;
-}
-.actions {
-  display:flex;justify-content:center;gap:12px;
-  flex-wrap:wrap;margin-top:18px;
-}
-.btn {
-  display:inline-block;padding:11px 18px;
-  border:1px solid #00eaff;border-radius:6px;
-  color:#00eaff;text-decoration:none;font-weight:bold;
-}
-.btn.primary {background:#00eaff;color:#07111d}
-.btn:hover {opacity:.85}
-footer {
-  text-align:center;color:#a8b3c7;
-  padding:25px;font-size:13px;
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#0b0f19;color:white;min-height:100vh}
+.viewer-header{position:sticky;top:0;z-index:5;min-height:62px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 12px;background:rgba(11,15,25,.98);border-bottom:1px solid rgba(0,234,255,.25)}
+.viewer-title{color:#00eaff;font-weight:bold;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.controls{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+button,.back-button{border:1px solid #00eaff;background:transparent;color:#00eaff;border-radius:6px;padding:7px 9px;font-size:13px;cursor:pointer;text-decoration:none}
+button:hover,.back-button:hover{background:#00eaff;color:#000}
+button:disabled{opacity:.35}
+#page-info{font-size:12px;color:#ddd;min-width:65px;text-align:center}
+#pdf-container{min-height:calc(100vh - 62px);padding:20px 6px 35px;background:#252525;display:flex;flex-direction:column;align-items:center;gap:16px;overflow:auto}
+.pdf-page{display:block;max-width:100%;height:auto;background:white;box-shadow:0 5px 24px #0008}
+#loading,#error-message{min-height:60vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;color:#ccc;padding:22px}
+#error-message{display:none}
+.spinner{width:40px;height:40px;border:4px solid #ffffff25;border-top:4px solid #00eaff;border-radius:50%;animation:spin .9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.error-box{max-width:500px;padding:25px;background:#111827;border-radius:14px}
+.error-box h2{color:#ff7070;margin-bottom:10px}
+.error-box p{margin-bottom:16px}
+@media(max-width:700px){
+.viewer-header{flex-wrap:wrap}
+.viewer-title{width:100%;text-align:center}
+.controls{order:3;width:100%;justify-content:center}
+#pdf-container{padding:12px 2px 25px}
 }
 </style>
 </head>
-
 <body>
-<header>
-  <h2>Dawit360</h2>
-  <a href="./index.html#documents">← Back to Portfolio</a>
+<header class="viewer-header">
+<div id="document-title" class="viewer-title">Document</div>
+<div class="controls">
+<button id="previous-page" type="button">◀</button>
+<span id="page-info">Page 1 / 1</span>
+<button id="next-page" type="button">▶</button>
+<button id="zoom-out" type="button">−</button>
+<button id="zoom-reset" type="button">100%</button>
+<button id="zoom-in" type="button">+</button>
+<a id="download-link" class="back-button" href="#">Download</a>
+</div>
+<a href="./index.html#documents" class="back-button">← Back</a>
 </header>
 
-<main class="container">
-  <h1 id="documentTitle">Document Viewer</h1>
-
-  <div class="viewer">
-    <p id="message" role="status">Loading document...</p>
-
-    <iframe id="documentFrame"
-      title="PDF Document Viewer"></iframe>
-
-    <img id="documentImage" alt="Certificate document">
-  </div>
-
-  <div class="actions">
-    <a id="downloadBtn" class="btn primary" href="#" download>
-      Download Document
-    </a>
-    <a href="./index.html#documents" class="btn">
-      Back to Portfolio
-    </a>
-  </div>
+<main id="pdf-container">
+<div id="loading">
+<div class="spinner"></div>
+<p>Loading document...</p>
+</div>
+<div id="error-message">
+<div class="error-box">
+<h2>Unable to display document</h2>
+<p id="error-text"></p>
+<a href="./index.html#documents" class="back-button">← Back to Documents</a>
+</div>
+</div>
 </main>
 
-<footer>
-  © <span id="year"></span> Dawit Birhanu Mulu · Dawit360
-</footer>
-
-<script src="./viewer.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="./viewer.js"></script>
 </body>
 </html>
