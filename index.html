@@ -1,13 +1,12 @@
 
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b1020">
-  <meta name="description" content="Dawit Birhanu Mulu — Accounting and Finance, Computer Science, AI, Machine Learning and Data Engineering portfolio.">
+  <meta name="description" content="Dawit Birhanu Mulu — Accounting and Finance, Computer Science, Python, AI, Machine Learning and Data Engineering.">
   <meta name="author" content="Dawit Birhanu Mulu">
-  <meta name="color-scheme" content="dark">
   <title>Dawit Birhanu Mulu | Portfolio</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -17,493 +16,810 @@
   <style>
     :root {
       --bg: #0b1020;
-      --surface: #111a2d;
-      --surface-2: #162239;
+      --panel: #111a2d;
+      --panel-light: #17233a;
       --cyan: #00eaff;
+      --blue: #477cff;
       --text: #f3f7ff;
       --muted: #aab7cc;
-      --border: rgba(0,234,255,.17);
+      --border: rgba(0, 234, 255, .16);
+      --shadow: 0 15px 40px rgba(0, 0, 0, .22);
       --radius: 16px;
-      --max-width: 1160px;
-      --header-height: 72px;
     }
 
-    *, *::before, *::after { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
     html {
       scroll-behavior: smooth;
-      scroll-padding-top: 90px;
+      scroll-padding-top: 85px;
     }
 
     body {
-      margin: 0;
-      font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-family: Inter, Arial, sans-serif;
+      background: var(--bg);
       color: var(--text);
-      background:
-        radial-gradient(ellipse at 80% 0%, rgba(0,234,255,.08), transparent 35%),
-        var(--bg);
       line-height: 1.7;
+      overflow-x: hidden;
     }
 
-    body.menu-open { overflow: hidden; }
-
-    a { color: var(--cyan); text-decoration: none; }
-    a:hover { color: #8af6ff; }
-
-    button, a { -webkit-tap-highlight-color: transparent; }
-
-    a:focus-visible, button:focus-visible {
-      outline: 3px solid var(--cyan);
-      outline-offset: 4px;
+    a {
+      color: inherit;
+      text-decoration: none;
     }
 
-    img { max-width: 100%; }
+    img {
+      max-width: 100%;
+    }
+
+    button {
+      font: inherit;
+    }
 
     .container {
-      width: min(92%, var(--max-width));
-      margin-inline: auto;
+      width: min(1120px, 92%);
+      margin: auto;
     }
+
+    .section {
+      padding: 85px 0;
+    }
+
+    .section-heading {
+      margin-bottom: 35px;
+      text-align: center;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      margin-bottom: 10px;
+    }
+
+    .section-heading h2 span {
+      color: var(--cyan);
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      max-width: 650px;
+      margin: auto;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      color: var(--cyan);
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-size: .78rem;
+      margin-bottom: 12px;
+    }
+
+    .accent {
+      color: var(--cyan);
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    /* Navigation */
 
     .site-header {
       position: sticky;
       top: 0;
-      z-index: 100;
-      min-height: var(--header-height);
-      background: rgba(11,16,32,.94);
-      border-bottom: 1px solid var(--border);
+      z-index: 1000;
+      background: rgba(11, 16, 32, .94);
       backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
     }
 
     .navbar {
-      min-height: var(--header-height);
+      min-height: 72px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 20px;
     }
 
-    .logo {
-      color: var(--cyan);
-      font-size: 1.35rem;
+    .brand {
+      font-size: 1.15rem;
       font-weight: 800;
-      letter-spacing: -.5px;
       white-space: nowrap;
+    }
+
+    .brand span {
+      color: var(--cyan);
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 19px;
+      gap: 22px;
       list-style: none;
-      margin: 0;
-      padding: 0;
     }
 
     .nav-links a {
-      color: var(--text);
-      font-size: .82rem;
+      color: var(--muted);
+      font-size: .87rem;
       font-weight: 600;
       transition: color .2s ease;
     }
 
     .nav-links a:hover,
-    .nav-links a[aria-current="location"] {
+    .nav-links a.active {
       color: var(--cyan);
     }
 
-    .menu-button {
+    .menu-toggle {
       display: none;
+      width: 43px;
+      height: 40px;
       border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--cyan);
       border-radius: 9px;
-      padding: 8px 12px;
-      font-size: 1.35rem;
-      cursor: pointer;
-    }
-
-    section { padding: 82px 0; }
-
-    .hero {
-      min-height: min(760px, calc(100svh - var(--header-height)));
-      display: flex;
-      align-items: center;
-      padding-block: 55px;
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.45fr .75fr;
-      align-items: center;
-      gap: 55px;
-    }
-
-    .eyebrow {
       color: var(--cyan);
-      font-size: .78rem;
-      font-weight: 800;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      margin-bottom: 14px;
+      background: var(--panel);
+      cursor: pointer;
+      font-size: 1.25rem;
     }
 
-    .hero h1 {
-      font-size: clamp(2.35rem, 6vw, 4.4rem);
-      line-height: 1.12;
-      letter-spacing: -2px;
-      margin: 0 0 22px;
-    }
+    /* Buttons */
 
-    .hero h1 span, .section-title span { color: var(--cyan); }
-
-    .hero-description {
-      max-width: 690px;
-      color: var(--muted);
-      font-size: 1.04rem;
-      margin: 0 0 26px;
-    }
-
-    .profile-wrap {
-      display: flex;
-      justify-content: center;
-    }
-
-    .profile-image {
-      display: block;
-      width: min(290px, 70vw);
-      aspect-ratio: 1;
-      object-fit: cover;
-      object-position: center;
-      border-radius: 50%;
-      border: 4px solid var(--cyan);
-      box-shadow: 0 0 45px rgba(0,234,255,.16);
-      background: var(--surface);
-    }
-
-    .button-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 11px;
-    }
-
-    .button {
+    .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      gap: 8px;
       min-height: 44px;
-      padding: 10px 17px;
+      padding: 11px 19px;
       border: 1px solid var(--cyan);
       border-radius: 9px;
-      color: var(--cyan);
-      font-weight: 700;
       font-size: .9rem;
-      transition: transform .2s ease, background .2s ease;
+      font-weight: 700;
+      transition: .2s ease;
     }
 
-    .button:hover { transform: translateY(-2px); }
-
-    .button.primary {
+    .btn-primary {
       background: var(--cyan);
       color: #06111d;
     }
 
-    .button.primary:hover {
+    .btn-primary:hover {
       background: #8af6ff;
-      color: #06111d;
+      transform: translateY(-2px);
     }
 
-    .section-title {
-      text-align: center;
-      font-size: clamp(1.8rem, 4vw, 2.4rem);
-      line-height: 1.2;
-      margin: 0 0 38px;
-      letter-spacing: -.7px;
+    .btn-outline {
+      color: var(--cyan);
+      background: transparent;
     }
 
-    .section-intro {
-      max-width: 790px;
-      margin: -17px auto 32px;
-      text-align: center;
-      color: var(--muted);
+    .btn-outline:hover {
+      background: rgba(0, 234, 255, .09);
+      transform: translateY(-2px);
     }
 
-    .about-text {
-      max-width: 900px;
-      margin: 0 auto;
-      text-align: center;
-      color: var(--muted);
-      font-size: 1rem;
+    /* Hero */
+
+    .hero {
+      min-height: 620px;
+      display: flex;
+      align-items: center;
+      padding: 75px 0;
+      background:
+        radial-gradient(circle at 80% 30%, rgba(0, 234, 255, .08), transparent 30%),
+        radial-gradient(circle at 10% 80%, rgba(71, 124, 255, .08), transparent 28%);
     }
 
-    .grid {
+    .hero-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 20px;
+      grid-template-columns: 1.25fr .75fr;
+      align-items: center;
+      gap: 55px;
     }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      line-height: 1.15;
+      margin-bottom: 18px;
+      letter-spacing: -1.5px;
+    }
+
+    .hero-description {
+      color: var(--muted);
+      font-size: 1.02rem;
+      max-width: 650px;
+      margin-bottom: 25px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 25px;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 6px 12px;
+      border: 1px solid var(--border);
+      border-radius: 30px;
+      color: var(--muted);
+      background: rgba(17, 26, 45, .7);
+      font-size: .78rem;
+    }
+
+    .profile-wrap {
+      width: 300px;
+      height: 300px;
+      margin: auto;
+      padding: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: linear-gradient(145deg, var(--cyan), var(--blue), var(--cyan));
+      box-shadow: 0 0 35px rgba(0, 234, 255, .20);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .profile-image {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border: 3px solid var(--bg);
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center 28%;
+      aspect-ratio: 1 / 1;
+      background: var(--panel);
+    }
+
+    /* General cards */
 
     .card {
-      min-width: 0;
       padding: 25px;
-      background: linear-gradient(145deg, rgba(22,34,57,.95), rgba(17,26,45,.98));
+      background: var(--panel);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      box-shadow: 0 12px 35px rgba(0,0,0,.12);
+      box-shadow: var(--shadow);
     }
 
     .card h3 {
-      color: var(--cyan);
-      font-size: 1.12rem;
-      line-height: 1.4;
-      margin: 0 0 11px;
+      margin-bottom: 10px;
+      font-size: 1.1rem;
     }
 
-    .card p, .card li {
+    .card p {
       color: var(--muted);
-      font-size: .92rem;
     }
 
-    .card p { margin: 7px 0; }
-    .card strong { color: var(--text); }
-    .card ul { padding-left: 20px; margin: 12px 0 0; }
-    .card li + li { margin-top: 6px; }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 22px;
+    }
 
-    .skills {
+    .about-grid p + p {
+      margin-top: 14px;
+    }
+
+    .info-list {
+      display: grid;
+      gap: 13px;
+      margin-top: 15px;
+    }
+
+    .info-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      font-size: .9rem;
+    }
+
+    .info-item span:first-child {
+      color: var(--muted);
+    }
+
+    .info-item span:last-child {
+      text-align: right;
+      font-weight: 600;
+    }
+
+    /* Education and experience */
+
+    .timeline {
+      display: grid;
+      gap: 18px;
+      max-width: 850px;
+      margin: auto;
+    }
+
+    .timeline-item {
+      position: relative;
+      padding: 24px 25px;
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--cyan);
+      border-radius: 12px;
+      background: var(--panel);
+    }
+
+    .timeline-item h3 {
+      font-size: 1.08rem;
+      margin-bottom: 5px;
+    }
+
+    .timeline-item .organization {
+      color: var(--cyan);
+      font-weight: 600;
+      margin-bottom: 7px;
+    }
+
+    .timeline-item .date {
+      color: var(--muted);
+      font-size: .83rem;
+      margin-bottom: 10px;
+    }
+
+    .timeline-item p {
+      color: var(--muted);
+    }
+
+    /* Skills */
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .skill-card {
+      padding: 23px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+    }
+
+    .skill-card h3 {
+      color: var(--cyan);
+      margin-bottom: 15px;
+      font-size: 1rem;
+    }
+
+    .skill-tags {
       display: flex;
       flex-wrap: wrap;
-      justify-content: center;
-      gap: 11px;
+      gap: 8px;
     }
 
-    .skill {
-      display: inline-block;
-      padding: 8px 14px;
-      border: 1px solid var(--border);
-      border-radius: 30px;
-      background: var(--surface);
-      color: var(--cyan);
-      font-size: .86rem;
-      font-weight: 600;
+    .skill-tags span {
+      padding: 6px 10px;
+      border-radius: 7px;
+      background: var(--panel-light);
+      color: var(--muted);
+      font-size: .8rem;
+    }
+
+    /* Projects */
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
     }
 
     .project-card {
       display: flex;
       flex-direction: column;
+      min-height: 245px;
+      padding: 25px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      transition: transform .2s ease, border-color .2s ease;
     }
 
-    .project-label {
-      color: var(--cyan);
-      font-size: .7rem;
-      font-weight: 800;
-      letter-spacing: 1.1px;
-      margin-bottom: 9px;
+    .project-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(0, 234, 255, .55);
+    }
+
+    .project-card h3 {
+      margin-bottom: 10px;
+      font-size: 1.12rem;
+    }
+
+    .project-card p {
+      color: var(--muted);
+      font-size: .9rem;
+      flex: 1;
     }
 
     .project-links {
       display: flex;
       flex-wrap: wrap;
-      gap: 9px;
-      margin-top: auto;
-      padding-top: 18px;
+      gap: 15px;
+      margin-top: 20px;
     }
 
     .project-links a {
-      display: inline-flex;
-      align-items: center;
-      min-height: 38px;
-      padding: 7px 12px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: .8rem;
+      color: var(--cyan);
+      font-size: .86rem;
       font-weight: 700;
     }
 
     .project-links a:hover {
-      background: rgba(0,234,255,.09);
+      text-decoration: underline;
     }
 
-    .featured-project {
-      border-color: rgba(0,234,255,.55);
-      background: linear-gradient(145deg, #142a43, #111a2d);
-    }
+    /* Documents */
 
-    .documents-card { padding: 10px 23px; }
+    .documents-card {
+      max-width: 900px;
+      margin: auto;
+      padding: 25px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
 
     .document-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      padding: 15px 0;
+      gap: 18px;
+      padding: 17px 5px;
       border-bottom: 1px solid var(--border);
+      transition: background .2s ease;
     }
 
-    .document-row:last-child { border-bottom: 0; }
+    .document-row:last-child {
+      border-bottom: 0;
+    }
+
+    .document-row:hover {
+      background: rgba(0, 234, 255, .035);
+    }
 
     .document-name {
       color: var(--text);
-      font-size: .91rem;
-      font-weight: 600;
+      font-size: .92rem;
+      font-weight: 700;
     }
 
     .document-actions {
       display: flex;
-      flex-shrink: 0;
-      gap: 8px;
+      flex-wrap: wrap;
+      gap: 9px;
     }
 
     .document-actions a {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-height: 34px;
-      padding: 5px 10px;
+      min-height: 37px;
+      padding: 7px 12px;
       border: 1px solid var(--border);
-      border-radius: 7px;
-      font-size: .78rem;
+      border-radius: 8px;
+      color: var(--cyan);
+      font-size: .8rem;
       font-weight: 700;
+      white-space: nowrap;
     }
 
     .document-actions a:hover {
-      background: rgba(0,234,255,.1);
+      background: rgba(0, 234, 255, .08);
     }
 
-    .contact { text-align: center; }
-
-    .contact-intro {
-      max-width: 700px;
-      margin: -17px auto 26px;
-      color: var(--muted);
-    }
-
-    .contact-list {
+    .cv-document-row {
       display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 23px;
+      margin: 5px 0 15px;
+      border: 1px solid rgba(0, 234, 255, .35);
+      border-radius: 15px;
+      background:
+        linear-gradient(115deg, rgba(0, 234, 255, .10), transparent 75%),
+        #111a2d;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, .15);
     }
 
-    .contact-link {
-      display: inline-flex;
+    .cv-info {
+      display: flex;
       align-items: center;
-      justify-content: center;
-      gap: 8px;
-      min-height: 45px;
-      padding: 10px 15px;
-      border: 1px solid var(--border);
+      gap: 15px;
+      min-width: 0;
+    }
+
+    .cv-icon {
+      width: 54px;
+      height: 62px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      border: 1px solid rgba(0, 234, 255, .4);
       border-radius: 10px;
-      background: var(--surface);
+      background: rgba(0, 234, 255, .10);
+      color: var(--cyan);
+      font-size: .9rem;
+      font-weight: 800;
+    }
+
+    .cv-info .document-name {
+      display: block;
       color: var(--text);
-      font-size: .86rem;
-      font-weight: 600;
+      font-size: 1rem;
+      font-weight: 800;
+    }
+
+    .cv-info p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: .8rem;
+    }
+
+    .cv-document-row .document-actions a:first-child {
+      background: var(--cyan);
+      border-color: var(--cyan);
+      color: #06111d;
+    }
+
+    .cv-document-row .document-actions a:first-child:hover {
+      background: #8af6ff;
+    }
+
+    .cv-document-row .document-actions a:last-child {
+      color: var(--cyan);
+    }
+
+    /* Contact */
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+      max-width: 850px;
+      margin: auto;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      padding: 19px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--panel);
       overflow-wrap: anywhere;
     }
 
-    .contact-link:hover {
-      border-color: var(--cyan);
-      color: var(--cyan);
-    }
-
-    footer {
-      padding: 25px 0;
-      border-top: 1px solid var(--border);
-      color: var(--muted);
-      text-align: center;
-      font-size: .82rem;
-    }
-
-    .back-to-top {
-      position: fixed;
-      right: 17px;
-      bottom: 17px;
-      z-index: 50;
-      width: 43px;
-      height: 43px;
+    .contact-icon {
+      width: 42px;
+      height: 42px;
       display: grid;
       place-items: center;
-      border: 1px solid var(--cyan);
-      border-radius: 50%;
-      background: var(--surface);
+      flex-shrink: 0;
+      border-radius: 10px;
       color: var(--cyan);
-      font-size: 1.2rem;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity .2s ease;
+      background: rgba(0, 234, 255, .09);
+      font-size: 1.15rem;
     }
 
-    .back-to-top.visible {
-      opacity: 1;
-      pointer-events: auto;
+    .contact-item small {
+      display: block;
+      color: var(--muted);
+      font-size: .76rem;
     }
+
+    .contact-item strong {
+      font-size: .88rem;
+      overflow-wrap: anywhere;
+    }
+
+    .contact-item a:hover strong {
+      color: var(--cyan);
+    }
+
+    /* Footer */
+
+    footer {
+      padding: 27px 0;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--muted);
+      font-size: .83rem;
+    }
+
+    footer span {
+      color: var(--cyan);
+    }
+
+    /* Accessibility */
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 3px solid var(--cyan);
+      outline-offset: 3px;
+    }
+
+    /* Responsive */
 
     @media (max-width: 900px) {
-      .nav-links { gap: 11px; }
-      .nav-links a { font-size: .75rem; }
-      .hero-grid { gap: 30px; }
+      .nav-links {
+        gap: 13px;
+      }
+
+      .nav-links a {
+        font-size: .8rem;
+      }
+
+      .hero-grid {
+        gap: 30px;
+      }
+
+      .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
     }
 
     @media (max-width: 760px) {
-      :root { --header-height: 64px; }
+      .menu-toggle {
+        display: block;
+      }
 
-      .menu-button { display: inline-flex; }
+      .navbar {
+        min-height: 66px;
+      }
 
       .nav-links {
-        display: none;
         position: absolute;
-        top: var(--header-height);
+        top: 66px;
         left: 0;
         right: 0;
-        max-height: calc(100svh - var(--header-height));
-        overflow-y: auto;
-        padding: 15px 5% 22px;
-        background: #0b1020;
-        border-bottom: 1px solid var(--border);
+        display: none;
         flex-direction: column;
         align-items: stretch;
         gap: 0;
+        padding: 10px 4%;
+        background: #0b1020;
+        border-bottom: 1px solid var(--border);
       }
 
-      .nav-links.open { display: flex; }
+      .nav-links.open {
+        display: flex;
+      }
 
       .nav-links a {
         display: block;
-        padding: 11px 4px;
-        font-size: .95rem;
+        padding: 12px 8px;
+        font-size: .92rem;
       }
 
-      .hero { min-height: auto; padding-block: 55px 65px; }
+      .hero {
+        min-height: auto;
+        padding: 60px 0;
+      }
 
       .hero-grid {
         grid-template-columns: 1fr;
         text-align: center;
-        gap: 28px;
       }
 
-      .profile-wrap { grid-row: 1; }
-      .profile-image { width: 205px; }
-      .hero-description { margin-inline: auto; }
-      .button-row { justify-content: center; }
+      .hero-description {
+        margin-left: auto;
+        margin-right: auto;
+      }
 
-      section { padding: 60px 0; }
-      .grid { grid-template-columns: 1fr; }
+      .hero-buttons,
+      .hero-tags {
+        justify-content: center;
+      }
+
+      .profile-wrap {
+        width: 230px;
+        height: 230px;
+        margin-bottom: 5px;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section {
+        padding: 65px 0;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .cv-document-row {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 17px;
+      }
+
+      .cv-document-row .document-actions {
+        display: flex;
+        width: 100%;
+      }
+
+      .cv-document-row .document-actions a {
+        flex: 1;
+        text-align: center;
+      }
+
+      .document-row:not(.cv-document-row) {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .document-row:not(.cv-document-row) .document-actions {
+        width: 100%;
+      }
+
+      .document-row:not(.cv-document-row) .document-actions a {
+        flex: 1;
+        text-align: center;
+      }
+
+      .documents-card {
+        padding: 16px;
+      }
     }
 
     @media (max-width: 480px) {
-      .container { width: 91%; }
-      .hero h1 { letter-spacing: -1px; }
-      .card { padding: 20px; }
-      .document-row {
-        align-items: flex-start;
-        flex-direction: column;
-        gap: 10px;
+      .skills-grid {
+        grid-template-columns: 1fr;
       }
-      .document-actions { flex-wrap: wrap; }
-      .contact-link { width: 100%; }
+
+      .profile-wrap {
+        width: 205px;
+        height: 205px;
+      }
+
+      .hero h1 {
+        font-size: 2.15rem;
+      }
+
+      .info-item {
+        font-size: .82rem;
+      }
+
+      .card {
+        padding: 19px;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        scroll-behavior: auto !important;
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
         transition-duration: .01ms !important;
         animation-duration: .01ms !important;
       }
@@ -512,17 +828,15 @@
 </head>
 
 <body>
-  <header class="site-header">
-    <nav class="container navbar" aria-label="Main navigation">
-      <a class="logo" href="#home">Dawit360</a>
 
-      <button
-        class="menu-button"
-        id="menuButton"
-        type="button"
-        aria-label="Open navigation menu"
-        aria-controls="navLinks"
-        aria-expanded="false">
+  <header class="site-header">
+    <nav class="navbar container" aria-label="Main navigation">
+      <a class="brand" href="#home">Dawit<span>.</span></a>
+
+      <button class="menu-toggle" id="menuToggle"
+              aria-label="Open navigation menu"
+              aria-expanded="false"
+              aria-controls="navLinks">
         ☰
       </button>
 
@@ -540,20 +854,38 @@
   </header>
 
   <main>
+
+    <!-- HOME -->
     <section class="hero" id="home">
       <div class="container hero-grid">
+
         <div>
-          <div class="eyebrow">Accounting · Technology · AI</div>
-          <h1>Hello, I'm <span>Dawit Birhanu Mulu</span></h1>
+          <span class="eyebrow">Welcome to my portfolio</span>
+
+          <h1>
+            Dawit Birhanu<br>
+            <span class="accent">Mulu</span>
+          </h1>
+
           <p class="hero-description">
-            Accounting and Finance professional with a Computer Science background,
-            interested in financial technology, software development, Artificial
-            Intelligence, Machine Learning, Data Engineering, and data-driven solutions.
+            Accounting and Finance professional with a Computer Science
+            background and a growing focus on Python, Artificial Intelligence,
+            Machine Learning and Data Engineering. I enjoy combining financial
+            knowledge with technology to solve practical problems.
           </p>
-          <div class="button-row">
-            <a class="button primary" href="#projects">Explore My Projects</a>
-            <a class="button" href="./viewer.html?file=Dawit_Birhanu_Mulu_CV.pdf&amp;title=Curriculum%20Vitae">View CV</a>
-            <a class="button" href="./Dawit_Birhanu_Mulu_CV.pdf" download>Download CV</a>
+
+          <div class="hero-buttons">
+            <a class="btn btn-primary" href="#projects">Explore Projects</a>
+            <a class="btn btn-outline" href="./viewer.html?file=Dawit_Birhanu_Mulu_CV.pdf&amp;title=Curriculum%20Vitae">
+              View CV
+            </a>
+          </div>
+
+          <div class="hero-tags">
+            <span class="tag">Accounting & Finance</span>
+            <span class="tag">Computer Science</span>
+            <span class="tag">Python</span>
+            <span class="tag">AI & Data Engineering</span>
           </div>
         </div>
 
@@ -562,338 +894,56 @@
             class="profile-image"
             src="./pro.png"
             alt="Portrait of Dawit Birhanu Mulu"
-            width="290"
-            height="290"
+            width="300"
+            height="300"
             fetchpriority="high">
         </div>
+
       </div>
     </section>
 
-    <section id="about">
+    <!-- ABOUT -->
+    <section class="section" id="about">
       <div class="container">
-        <h2 class="section-title">About <span>Me</span></h2>
-        <p class="about-text">
-          I am Dawit Birhanu Mulu, an Accounting and Finance graduate with a
-          Computer Science background and additional training in Artificial
-          Intelligence and Data Engineering. My interests combine financial
-          knowledge and technology. I enjoy developing practical solutions using
-          Python, programming, data analysis, automation, and machine learning.
-          I have developed machine learning projects and participated in
-          hackathon activities involving practical AI solutions. My goal is to
-          apply technology to solve real-world problems, improve business
-          processes, and support better decision-making.
-        </p>
-      </div>
-    </section>
+        <div class="section-heading">
+          <span class="eyebrow">Who I am</span>
+          <h2>About <span>Me</span></h2>
+          <p>Bringing financial knowledge and technology together.</p>
+        </div>
 
-    <section id="education">
-      <div class="container">
-        <h2 class="section-title">Education &amp; <span>Training</span></h2>
-        <div class="grid">
+        <div class="about-grid">
           <article class="card">
-            <h3>Accounting and Finance</h3>
-            <p><strong>BA in Accounting and Finance</strong></p>
-            <p>Addis Ababa University</p>
-            <p>College of Business and Economics</p>
-            <p>Completed: July 2024</p>
-          </article>
+            <h3>My Professional Profile</h3>
 
-          <article class="card">
-            <h3>Computer Science</h3>
-            <p><strong>Computer Science Graduate</strong></p>
-            <p>St. Mary's University</p>
-          </article>
-
-          <article class="card">
-            <h3>Advanced Digital Skills in Intelligent Data &amp; AI Engineering</h3>
-            <p><strong>EASE-QIYAS Advanced Digital Skills Bootcamp</strong></p>
-            <p>May 2026 – October 2026</p>
-            <p>Addis Ababa</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="experience">
-      <div class="container">
-        <h2 class="section-title">Professional <span>Experience</span></h2>
-        <div class="grid">
-          <article class="card">
-            <h3>Assistant Accountant Intern</h3>
-            <p><strong>Haily(e) General Construction Consultancy PLC</strong></p>
-            <p>Addis Ababa | November 2024 – February 2026</p>
-            <ul>
-              <li>Bookkeeping and financial record management.</li>
-              <li>Bank reconciliation and transaction verification.</li>
-              <li>VAT reconciliation and declaration support.</li>
-              <li>General finance and accounting support.</li>
-            </ul>
-          </article>
-
-          <article class="card">
-            <h3>Junior Accountant Intern</h3>
-            <p><strong>AZ Real-Estate PLC</strong></p>
-            <p>2014–2015 Ethiopian Calendar</p>
-            <ul>
-              <li>Accounting and financial documentation.</li>
-              <li>VAT declaration through the Ministry of Revenue website.</li>
-              <li>Support for routine accounting activities.</li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="skills">
-      <div class="container">
-        <h2 class="section-title">Technical &amp; <span>Professional Skills</span></h2>
-        <div class="skills">
-          <span class="skill">Python</span>
-          <span class="skill">Java</span>
-          <span class="skill">C / C++ / C#</span>
-          <span class="skill">SQL</span>
-          <span class="skill">HTML / CSS / JavaScript</span>
-          <span class="skill">Machine Learning</span>
-          <span class="skill">Artificial Intelligence</span>
-          <span class="skill">Data Analysis</span>
-          <span class="skill">Data Engineering</span>
-          <span class="skill">Excel</span>
-          <span class="skill">VBA</span>
-          <span class="skill">Financial Reporting</span>
-          <span class="skill">Bookkeeping</span>
-          <span class="skill">Bank Reconciliation</span>
-          <span class="skill">VAT and Tax</span>
-          <span class="skill">Peachtree</span>
-          <span class="skill">Git and GitHub</span>
-          <span class="skill">Flask</span>
-          <span class="skill">Streamlit</span>
-        </div>
-      </div>
-    </section>
-
-    <section id="projects">
-      <div class="container">
-        <h2 class="section-title">My <span>Projects</span></h2>
-        <p class="section-intro">
-          A selection of my work combining accounting, programming,
-          artificial intelligence, machine learning, and data science.
-        </p>
-
-        <div class="grid">
-          <article class="card project-card">
-            <div class="project-label">ACCOUNTING AUTOMATION</div>
-            <h3>Smart Bank Reconciliation System</h3>
             <p>
-              A financial automation application designed to compare bank
-              statements with company records, identify matching transactions,
-              detect discrepancies, and generate reconciliation reports.
+              I have an academic background in Accounting and Finance and
+              Computer Science. My interests include financial reporting,
+              bookkeeping, data analysis, software development and artificial
+              intelligence.
             </p>
-            <p><strong>Technologies:</strong> Python, Pandas, Excel, Gradio.</p>
-            <div class="project-links">
-              <a href="https://github.com/Dawit360/reconciliation-app"
-                 target="_blank" rel="noopener noreferrer">GitHub Repository ↗</a>
-            </div>
+
+            <p>
+              I have practical accounting experience supporting financial
+              records, bank reconciliation, VAT-related work and finance
+              operations. I also work with Python and data-focused technologies
+              to build practical applications and learn through projects.
+            </p>
+
+            <p>
+              My goal is to develop solutions that connect accounting,
+              automation, data and intelligent software.
+            </p>
           </article>
 
-          <article class="card project-card">
-            <div class="project-label">MACHINE LEARNING</div>
-            <h3>House Price Prediction</h3>
-            <p>
-              A machine learning project that predicts house prices using
-              data processing, model training, and a web-based application interface.
-            </p>
-            <p><strong>Technologies:</strong> Python, Machine Learning, Flask.</p>
-            <div class="project-links">
-              <a href="https://github.com/Dawit360/House-Price-prediction"
-                 target="_blank" rel="noopener noreferrer">GitHub Repository ↗</a>
-            </div>
-          </article>
+          <aside class="card">
+            <h3>Professional Overview</h3>
 
-          <article class="card project-card">
-            <div class="project-label">NATURAL LANGUAGE PROCESSING</div>
-            <h3>SMS Spam Classification</h3>
-            <p>
-              A text classification project that identifies spam and normal
-              messages using natural language processing and machine learning techniques.
-            </p>
-            <p><strong>Technologies:</strong> Python, TF-IDF, NLP, LinearSVC.</p>
-            <div class="project-links">
-              <a href="https://github.com/Dawit360/-Message-classification-app-spam-Normal-"
-                 target="_blank" rel="noopener noreferrer">GitHub Repository ↗</a>
-            </div>
-          </article>
+            <div class="info-list">
+              <div class="info-item">
+                <span>Location</span>
+                <span>Addis Ababa, Ethiopia</span>
+              </div>
 
-          <article class="card project-card featured-project">
-            <div class="project-label">QIYAS HACKATHON 2026 · FEATURED MVP</div>
-            <h3>Ethiopian Crop Yield Prediction App</h3>
-            <p>
-              An agricultural intelligence application developed for the
-              Qiyas Hackathon 2026. It applies machine learning and agricultural
-              data to forecast crop yields across Ethiopia, supporting data-driven
-              agricultural planning and decision-making.
-            </p>
-            <p>
-              <strong>Contribution:</strong> Data Engineering and Pipeline Development,
-              agricultural data preparation, data integration, weather-data processing,
-              feature engineering, and machine learning development.
-            </p>
-            <p>
-              <strong>Dataset:</strong> 15,090 training observations covering five
-              Ethiopian regions and five major crops: barley, maize, sorghum, teff,
-              and wheat.
-            </p>
-            <p>
-              <strong>Technologies:</strong> Python, Pandas, NumPy, Scikit-learn,
-              Machine Learning, Data Engineering, Streamlit.
-            </p>
-            <div class="project-links">
-              <a href="https://nahom-abraham-jr.github.io/Crop_yield_forcast/"
-                 target="_blank" rel="noopener noreferrer">Live MVP Demo ↗</a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="documents">
-      <div class="container">
-        <h2 class="section-title">Documents &amp; <span>Certificates</span></h2>
-
-        <div class="card documents-card">
-          <div class="document-row">
-            <span class="document-name">📄 Curriculum Vitae</span>
-            <span class="document-actions">
-              <a href="./viewer.html?file=Dawit_Birhanu_Mulu_CV.pdf&amp;title=Curriculum%20Vitae">View</a>
-              <a href="./Dawit_Birhanu_Mulu_CV.pdf" download>Download</a>
-            </span>
-          </div>
-
-          <div class="document-row">
-            <span class="document-name">🎓 BA Accounting and Finance Certificate</span>
-            <span class="document-actions">
-              <a href="./BA_Accounting_and_Finance_Certificate.png" target="_blank" rel="noopener noreferrer">View</a>
-              <a href="./BA_Accounting_and_Finance_Certificate.png" download>Download</a>
-            </span>
-          </div>
-
-          <div class="document-row">
-            <span class="document-name">🎓 Computer Science Certificate</span>
-            <span class="document-actions">
-              <a href="./Computer_Science_Certificate.png" target="_blank" rel="noopener noreferrer">View</a>
-              <a href="./Computer_Science_Certificate.png" download>Download</a>
-            </span>
-          </div>
-
-          <div class="document-row">
-            <span class="document-name">🏅 Advanced Digital Skills Certificate</span>
-            <span class="document-actions">
-              <a href="./Advanced_Digital_Skills_Certificate.jpg" target="_blank" rel="noopener noreferrer">View</a>
-              <a href="./Advanced_Digital_Skills_Certificate.jpg" download>Download</a>
-            </span>
-          </div>
-
-          <div class="document-row">
-            <span class="document-name">🏆 Hackathon Participation Certificate</span>
-            <span class="document-actions">
-              <a href="./Hackathon_Participation_Certificate.jpg" target="_blank" rel="noopener noreferrer">View</a>
-              <a href="./Hackathon_Participation_Certificate.jpg" download>Download</a>
-            </span>
-          </div>
-
-          <div class="document-row">
-            <span class="document-name">📄 Internship Certificate</span>
-            <span class="document-actions">
-              <a href="./Internship_Certificate.png" target="_blank" rel="noopener noreferrer">View</a>
-              <a href="./Internship_Certificate.png" download>Download</a>
-            </span>
-          </div>
-
-          <div class="document-row">
-            <span class="document-name">📄 Peachtree Training Certificate</span>
-            <span class="document-actions">
-              <a href="./Peachtree_Training_Certificate.png" target="_blank" rel="noopener noreferrer">View</a>
-              <a href="./Peachtree_Training_Certificate.png" download>Download</a>
-            </span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="contact">
-      <div class="container contact">
-        <h2 class="section-title">Get In <span>Touch</span></h2>
-        <p class="contact-intro">
-          Interested in working together, discussing a project,
-          or exploring professional opportunities?
-        </p>
-
-        <div class="contact-list">
-          <a class="contact-link" href="mailto:dawitbirahnu7799@gmail.com">
-            ✉ Email
-          </a>
-          <a class="contact-link" href="tel:+251922513570">☎ 0922513570</a>
-          <a class="contact-link" href="tel:+251930289797">☎ 0930289797</a>
-          <a class="contact-link" href="https://github.com/Dawit360"
-             target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-          <a class="contact-link"
-             href="https://www.linkedin.com/in/dawit-birhanu-943970335/"
-             target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="container">
-      © <span id="year"></span> Dawit Birhanu Mulu · Dawit360
-    </div>
-  </footer>
-
-  <a class="back-to-top" id="backToTop" href="#home"
-     aria-label="Back to top">↑</a>
-
-  <script>
-    "use strict";
-
-    const menuButton = document.getElementById("menuButton");
-    const navLinks = document.getElementById("navLinks");
-    const backToTop = document.getElementById("backToTop");
-
-    document.getElementById("year").textContent =
-      new Date().getFullYear();
-
-    function closeMenu() {
-      navLinks.classList.remove("open");
-      menuButton.setAttribute("aria-expanded", "false");
-      menuButton.setAttribute("aria-label", "Open navigation menu");
-      document.body.classList.remove("menu-open");
-    }
-
-    menuButton.addEventListener("click", () => {
-      const isOpen = navLinks.classList.toggle("open");
-      menuButton.setAttribute("aria-expanded", String(isOpen));
-      menuButton.setAttribute(
-        "aria-label",
-        isOpen ? "Close navigation menu" : "Open navigation menu"
-      );
-      document.body.classList.toggle("menu-open", isOpen);
-    });
-
-    navLinks.querySelectorAll("a").forEach(link => {
-      link.addEventListener("click", closeMenu);
-    });
-
-    document.addEventListener("keydown", event => {
-      if (event.key === "Escape") closeMenu();
-    });
-
-    window.addEventListener("scroll", () => {
-      backToTop.classList.toggle("visible", window.scrollY > 450);
-    }, { passive: true });
-
-    window.addEventListener("resize", () => {
-      if (window.innerWidth > 760) closeMenu();
-    });
-  </script>
-</body>
-</html>
+              <div class="info-item">
+                <span>Education</span>
+                <span>Accounting
