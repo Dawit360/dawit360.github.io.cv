@@ -1,406 +1,488 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0b1020">
-<meta name="description" content="Dawit Birhanu Mulu - Accounting, Finance, Computer Science, AI and Data Engineering.">
+<meta name="description" content="Dawit Birhanu Mulu — Accounting and Finance, Computer Science, AI, Machine Learning and Data Engineering.">
+<meta property="og:title" content="Dawit Birhanu Mulu | Portfolio">
+<meta property="og:description" content="Accounting, Finance, Computer Science, AI and Data Engineering portfolio.">
 <title>Dawit Birhanu Mulu | Portfolio</title>
 
 <style>
 :root {
- --bg:#0b1020;
- --card:#121a2d;
- --cyan:#00eaff;
- --text:#f2f6ff;
- --muted:#a8b3c7;
- --border:rgba(0,234,255,.18);
+  --bg:#0b1020;
+  --card:#121a2d;
+  --cyan:#00eaff;
+  --text:#f2f6ff;
+  --muted:#a8b3c7;
+  --border:rgba(0,234,255,.18);
 }
-* {margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
-body {font-family:Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
+* {box-sizing:border-box;margin:0;padding:0}
+html {scroll-behavior:smooth;scroll-padding-top:85px}
+body {
+  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.7;
+}
 a {color:var(--cyan);text-decoration:none}
+a:focus-visible,button:focus-visible {
+  outline:2px solid var(--cyan);
+  outline-offset:4px;
+}
 .container {width:90%;max-width:1150px;margin:auto}
-header {position:sticky;top:0;z-index:100;background:rgba(11,16,32,.97);border-bottom:1px solid var(--border)}
-.navbar {min-height:70px;display:flex;justify-content:space-between;align-items:center}
+header {
+  position:sticky;top:0;z-index:100;
+  background:rgba(11,16,32,.97);
+  border-bottom:1px solid var(--border);
+  backdrop-filter:blur(12px);
+}
+.navbar {
+  min-height:70px;display:flex;
+  justify-content:space-between;align-items:center;
+  gap:20px;
+}
 .logo {font-size:21px;font-weight:bold;color:var(--cyan)}
-.nav-links {display:flex;gap:16px;list-style:none}
+.nav-links {
+  display:flex;gap:15px;list-style:none;
+}
 .nav-links a {color:var(--text);font-size:13px}
-.menu-btn {display:none;background:none;border:0;color:var(--cyan);font-size:28px}
-section {padding:70px 0;scroll-margin-top:75px}
-.hero {min-height:82vh;display:flex;align-items:center}
-.hero-content {display:grid;grid-template-columns:1.5fr 1fr;align-items:center;gap:40px}
-.hero h1 {font-size:clamp(34px,6vw,58px);line-height:1.2;margin-bottom:18px}
+.nav-links a:hover {color:var(--cyan)}
+.menu-btn {
+  display:none;background:none;border:0;
+  color:var(--cyan);font-size:28px;cursor:pointer;
+}
+section {padding:70px 0}
+.hero {min-height:80vh;display:flex;align-items:center}
+.hero-content {
+  display:grid;grid-template-columns:1.5fr 1fr;
+  align-items:center;gap:40px;
+}
+.hero h1 {
+  font-size:clamp(34px,6vw,58px);
+  line-height:1.2;margin-bottom:18px;
+}
 .hero h1 span,.section-title span {color:var(--cyan)}
-.hero p,.about-text {color:var(--muted);max-width:760px;margin-bottom:22px}
-.profile-image {width:250px;height:250px;border-radius:50%;object-fit:cover;border:4px solid var(--cyan);display:block;margin:auto}
-.btn {display:inline-block;padding:10px 17px;border:1px solid var(--cyan);border-radius:7px;margin:5px 7px 5px 0;font-weight:bold}
+.hero p,.about-text {
+  color:var(--muted);max-width:760px;margin-bottom:22px;
+}
+.profile-image {
+  width:250px;height:250px;border-radius:50%;
+  object-fit:cover;border:4px solid var(--cyan);
+  display:block;margin:auto;
+}
+.btn {
+  display:inline-block;padding:10px 17px;
+  border:1px solid var(--cyan);border-radius:7px;
+  margin:5px 7px 5px 0;font-weight:bold;
+}
+.btn:hover,.project-links a:hover,.doc-actions a:hover {
+  background:var(--cyan);color:#07111d;
+}
 .btn.primary {background:var(--cyan);color:#07111d}
-.section-title {text-align:center;font-size:30px;margin-bottom:35px}
+.section-title {
+  text-align:center;font-size:30px;margin-bottom:35px;
+}
 .about-text {text-align:center;margin:0 auto}
-.grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.card {background:var(--card);border:1px solid var(--border);border-radius:12px;padding:23px;min-width:0}
+.grid {
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:20px;
+}
+.card {
+  background:var(--card);border:1px solid var(--border);
+  border-radius:12px;padding:23px;min-width:0;
+}
 .card h3 {color:var(--cyan);margin-bottom:9px}
 .card p,.card li {color:var(--muted);font-size:14px}
 .card p+p {margin-top:8px}
 .card ul {padding-left:20px;margin-top:8px}
 .card strong {color:var(--text)}
 .project-card {display:flex;flex-direction:column}
-.project-status {font-size:11px;color:var(--cyan);font-weight:bold;letter-spacing:.5px;margin-bottom:9px}
-.project-links {margin-top:auto;padding-top:17px;display:flex;gap:9px;flex-wrap:wrap}
-.project-links a {padding:8px 12px;border:1px solid var(--cyan);border-radius:6px;font-size:13px;font-weight:bold}
-.featured-project {border-color:var(--cyan);background:linear-gradient(145deg,#14243a,#121a2d)}
-.documents .document-row {display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 2px;border-bottom:1px solid var(--border);color:var(--text)}
+.project-status {
+  font-size:11px;color:var(--cyan);font-weight:bold;
+  letter-spacing:.5px;margin-bottom:9px;
+}
+.project-links {
+  margin-top:auto;padding-top:17px;
+  display:flex;gap:9px;flex-wrap:wrap;
+}
+.project-links a {
+  padding:8px 12px;border:1px solid var(--cyan);
+  border-radius:6px;font-size:13px;font-weight:bold;
+}
+.featured-project {
+  border-color:var(--cyan);
+  background:linear-gradient(145deg,#14243a,#121a2d);
+}
+.documents .document-row {
+  display:flex;align-items:center;justify-content:space-between;
+  gap:12px;padding:12px 2px;
+  border-bottom:1px solid var(--border);color:var(--text);
+}
 .documents .document-row:last-child {border:0}
 .doc-actions {display:flex;gap:8px;flex-shrink:0}
-.doc-actions a {border:1px solid var(--border);border-radius:5px;padding:4px 9px;font-size:12px}
+.doc-actions a {
+  border:1px solid var(--border);border-radius:5px;
+  padding:4px 9px;font-size:12px;
+}
 .contact {text-align:center}
 .contact-intro {color:var(--muted);margin-bottom:20px}
-.contact-list {display:flex;justify-content:center;flex-wrap:wrap;gap:12px}
-.contact-link {display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid var(--border);border-radius:9px;background:var(--card);color:var(--text);font-size:14px}
-footer {text-align:center;padding:24px;color:var(--muted);border-top:1px solid var(--border);font-size:13px}
-
-@media(max-width:800px) {
- .nav-links {gap:9px}
- .nav-links a {font-size:12px}
+.contact-list {
+  display:flex;justify-content:center;
+  flex-wrap:wrap;gap:12px;
+}
+.contact-link {
+  display:inline-flex;align-items:center;gap:8px;
+  padding:10px 14px;border:1px solid var(--border);
+  border-radius:9px;background:var(--card);
+  color:var(--text);font-size:14px;
+}
+.contact-link:hover {border-color:var(--cyan);color:var(--cyan)}
+footer {
+  text-align:center;padding:24px;color:var(--muted);
+  border-top:1px solid var(--border);font-size:13px;
+}
+@media(max-width:850px) {
+  .nav-links {gap:9px}
+  .nav-links a {font-size:12px}
 }
 @media(max-width:700px) {
- .menu-btn {display:block}
- .nav-links {display:none;position:absolute;top:70px;left:0;width:100%;padding:18px 5%;background:var(--bg);flex-direction:column;border-bottom:1px solid var(--border)}
- .nav-links.active {display:flex}
- .hero-content {grid-template-columns:1fr;text-align:center}
- .hero-image {grid-row:1}
- .hero p {margin-left:auto;margin-right:auto}
- .grid {grid-template-columns:1fr}
- section {padding:52px 0}
- .profile-image {width:205px;height:205px}
- .documents .document-row {align-items:flex-start;flex-direction:column}
+  .menu-btn {display:block}
+  .nav-links {
+    display:none;position:absolute;top:70px;left:0;
+    width:100%;padding:18px 5%;background:var(--bg);
+    flex-direction:column;border-bottom:1px solid var(--border);
+  }
+  .nav-links.active {display:flex}
+  .hero-content {grid-template-columns:1fr;text-align:center}
+  .hero-image {grid-row:1}
+  .hero p {margin-left:auto;margin-right:auto}
+  .grid {grid-template-columns:1fr}
+  section {padding:52px 0}
+  .profile-image {width:205px;height:205px}
+  .documents .document-row {
+    align-items:flex-start;flex-direction:column;
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  html {scroll-behavior:auto}
+  *,*::before,*::after {animation:none!important;transition:none!important}
 }
 </style>
 </head>
 
 <body>
 <header>
-<div class="container navbar">
-<a class="logo" href="#home">Dawit360</a>
-<button class="menu-btn" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false">☰</button>
-<ul class="nav-links" id="navLinks">
-<li><a href="#home">Home</a></li>
-<li><a href="#about">About</a></li>
-<li><a href="#education">Education</a></li>
-<li><a href="#experience">Experience</a></li>
-<li><a href="#skills">Skills</a></li>
-<li><a href="#projects">Projects</a></li>
-<li><a href="#documents">Documents</a></li>
-<li><a href="#contact">Contact</a></li>
-</ul>
-</div>
+  <div class="container navbar">
+    <a class="logo" href="#home">Dawit360</a>
+    <button class="menu-btn" id="menuBtn"
+      aria-label="Toggle navigation" aria-expanded="false"
+      aria-controls="navLinks">☰</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#documents">Documents</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
 </header>
 
 <main>
-
 <section class="hero" id="home">
-<div class="container hero-content">
-<div>
-<h1>Hello, I'm <span>Dawit Birhanu Mulu</span></h1>
-<p>Accounting and Finance professional with a Computer Science background, interested in financial technology, software development, Artificial Intelligence, Machine Learning, Data Engineering, and data-driven solutions.</p>
-<a href="#projects" class="btn primary">Explore My Projects</a>
-<a href="./Dawit_Birhanu_Mulu_CV.pdf" class="btn" target="_blank" rel="noopener">View CV</a>
-<a href="./Dawit_Birhanu_Mulu_CV.pdf" class="btn" download>Download CV</a>
-</div>
-<div class="hero-image">
-<img class="profile-image" src="./pro.png" alt="Dawit Birhanu Mulu">
-</div>
-</div>
+  <div class="container hero-content">
+    <div>
+      <h1>Hello, I'm <span>Dawit Birhanu Mulu</span></h1>
+      <p>Accounting and Finance professional with a Computer Science background, interested in financial technology, software development, Artificial Intelligence, Machine Learning, Data Engineering, and data-driven solutions.</p>
+      <a href="#projects" class="btn primary">Explore My Projects</a>
+      <a href="./viewer.html?file=Dawit_Birhanu_Mulu_CV.pdf&amp;title=Curriculum%20Vitae" class="btn">View CV</a>
+      <a href="./Dawit_Birhanu_Mulu_CV.pdf" class="btn" download>Download CV</a>
+    </div>
+    <div class="hero-image">
+      <img class="profile-image"
+        src="./pro.png"
+        alt="Dawit Birhanu Mulu"
+        width="250" height="250"
+        fetchpriority="high" decoding="async">
+    </div>
+  </div>
 </section>
 
 <section id="about">
-<div class="container">
-<h2 class="section-title">About <span>Me</span></h2>
-<p class="about-text">I am Dawit Birhanu Mulu, an Accounting and Finance graduate with a Computer Science background and additional training in Artificial Intelligence and Data Engineering. My interests combine financial knowledge and technology. I enjoy developing practical solutions using Python, programming, data analysis, automation, and machine learning. My goal is to apply technology to solve real-world problems, improve business processes, and support better decision-making.</p>
-</div>
+  <div class="container">
+    <h2 class="section-title">About <span>Me</span></h2>
+    <p class="about-text">I am Dawit Birhanu Mulu, an Accounting and Finance graduate with a Computer Science background and additional training in Artificial Intelligence and Data Engineering. My interests combine financial knowledge and technology. I enjoy developing practical solutions using Python, programming, data analysis, automation, and machine learning. My goal is to apply technology to solve real-world problems, improve business processes, and support better decision-making.</p>
+  </div>
 </section>
 
 <section id="education">
-<div class="container">
-<h2 class="section-title">Education &amp; <span>Training</span></h2>
-<div class="grid">
-<article class="card">
-<h3>Accounting and Finance</h3>
-<p>BA in Accounting and Finance<br>Addis Ababa University<br>College of Business and Economics<br>Completed: July 2024</p>
-</article>
-<article class="card">
-<h3>Computer Science</h3>
-<p>Computer Science Graduate<br>St. Mary's University</p>
-</article>
-<article class="card">
-<h3>Advanced Digital Skills in Intelligent Data &amp; AI Engineering</h3>
-<p>EASE-QIYAS Advanced Digital Skills Bootcamp<br>May 2026 – October 2026<br>Addis Ababa</p>
-</article>
-</div>
-</div>
+  <div class="container">
+    <h2 class="section-title">Education &amp; <span>Training</span></h2>
+    <div class="grid">
+      <article class="card">
+        <h3>Accounting and Finance</h3>
+        <p>BA in Accounting and Finance<br>
+        Addis Ababa University<br>
+        College of Business and Economics<br>
+        Completed: July 2024</p>
+      </article>
+      <article class="card">
+        <h3>Computer Science</h3>
+        <p>Computer Science Graduate<br>
+        St. Mary's University<br>
+        Completed: 2022</p>
+      </article>
+      <article class="card">
+        <h3>Advanced Digital Skills in Intelligent Data &amp; AI Engineering</h3>
+        <p>EASE-QIYAS Advanced Digital Skills Bootcamp<br>
+        May 2026 – October 2026<br>
+        Addis Ababa</p>
+      </article>
+    </div>
+  </div>
 </section>
 
 <section id="experience">
-<div class="container">
-<h2 class="section-title">Professional <span>Experience</span></h2>
-<div class="grid">
-<article class="card">
-<h3>Assistant Accountant Intern</h3>
-<p><strong>Haily(e) General Construction Consultancy PLC</strong></p>
-<p>Addis Ababa | November 2024 – February 2026</p>
-<ul>
-<li>Bookkeeping and financial record management.</li>
-<li>Bank reconciliation and transaction verification.</li>
-<li>VAT reconciliation and declaration support.</li>
-<li>General finance and accounting support.</li>
-</ul>
-</article>
-<article class="card">
-<h3>Junior Accountant Intern</h3>
-<p><strong>AZ Real-Estate PLC</strong></p>
-<p>2014–2015 Ethiopian Calendar</p>
-<ul>
-<li>Accounting and financial documentation.</li>
-<li>VAT declaration through the Ministry of Revenue website.</li>
-<li>Support for routine accounting activities.</li>
-</ul>
-</article>
-</div>
-</div>
+  <div class="container">
+    <h2 class="section-title">Professional <span>Experience</span></h2>
+    <div class="grid">
+      <article class="card">
+        <h3>Assistant Accountant Intern</h3>
+        <p><strong>Haily(e) General Construction Consultancy PLC</strong></p>
+        <p>Addis Ababa | November 2024 – February 2026</p>
+        <ul>
+          <li>Bookkeeping and financial record management.</li>
+          <li>Bank reconciliation and transaction verification.</li>
+          <li>VAT reconciliation and declaration support.</li>
+          <li>General finance and accounting support.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>Junior Accountant Intern</h3>
+        <p><strong>AZ Real-Estate PLC</strong></p>
+        <p>2014–2015 Ethiopian Calendar</p>
+        <ul>
+          <li>Accounting and financial documentation.</li>
+          <li>VAT declaration through the Ministry of Revenue website.</li>
+          <li>Support for routine accounting activities.</li>
+        </ul>
+      </article>
+    </div>
+  </div>
 </section>
 
 <section id="skills">
-<div class="container">
-<h2 class="section-title">My <span>Skills &amp; Expertise</span></h2>
-<div class="grid">
+  <div class="container">
+    <h2 class="section-title">My <span>Skills &amp; Expertise</span></h2>
+    <div class="grid">
+      <article class="card">
+        <h3>Accounting &amp; Finance</h3>
+        <ul>
+          <li>Financial Accounting and Bookkeeping</li>
+          <li>Financial Reporting and Analysis</li>
+          <li>Bank Reconciliation</li>
+          <li>Accounts Payable and Receivable</li>
+          <li>VAT Reconciliation and Tax Declaration</li>
+          <li>Payroll Processing</li>
+          <li>Journal Entries and General Ledger</li>
+          <li>Trial Balance and Financial Statements</li>
+          <li>Auditing and Internal Controls</li>
+          <li>IFRS Fundamentals</li>
+          <li>Peachtree Accounting Software</li>
+          <li>Microsoft Excel for Financial Analysis</li>
+        </ul>
+      </article>
 
-<article class="card">
-<h3>Accounting &amp; Finance</h3>
-<ul>
-<li>Financial Accounting and Bookkeeping</li>
-<li>Financial Reporting and Analysis</li>
-<li>Bank Reconciliation</li>
-<li>Accounts Payable and Receivable</li>
-<li>VAT Reconciliation and Tax Declaration</li>
-<li>Payroll Processing</li>
-<li>Journal Entries and General Ledger</li>
-<li>Trial Balance and Financial Statements</li>
-<li>Auditing and Internal Controls</li>
-<li>IFRS Fundamentals</li>
-<li>Peachtree Accounting Software</li>
-<li>Microsoft Excel for Financial Analysis</li>
-</ul>
-</article>
+      <article class="card">
+        <h3>Computer Science &amp; Software Development</h3>
+        <ul>
+          <li>Python Programming</li>
+          <li>Java Programming</li>
+          <li>C, C++ and C#</li>
+          <li>SQL and Database Fundamentals</li>
+          <li>Data Structures and Algorithms</li>
+          <li>Object-Oriented Programming</li>
+          <li>HTML, CSS and JavaScript</li>
+          <li>PHP Fundamentals</li>
+          <li>Git and GitHub</li>
+          <li>Flask Application Development</li>
+          <li>Streamlit Application Development</li>
+          <li>Software Development Fundamentals</li>
+        </ul>
+      </article>
 
-<article class="card">
-<h3>Computer Science &amp; Software Development</h3>
-<ul>
-<li>Python Programming</li>
-<li>Java Programming</li>
-<li>C, C++ and C#</li>
-<li>SQL and Database Fundamentals</li>
-<li>Data Structures and Algorithms</li>
-<li>Object-Oriented Programming</li>
-<li>HTML, CSS and JavaScript</li>
-<li>PHP Fundamentals</li>
-<li>Git and GitHub</li>
-<li>Flask Application Development</li>
-<li>Streamlit Application Development</li>
-<li>Software Development Fundamentals</li>
-</ul>
-</article>
+      <article class="card">
+        <h3>Artificial Intelligence &amp; Data Engineering</h3>
+        <ul>
+          <li>Artificial Intelligence Fundamentals</li>
+          <li>Machine Learning Algorithms</li>
+          <li>Data Preprocessing and Cleaning</li>
+          <li>Feature Engineering</li>
+          <li>Model Training and Evaluation</li>
+          <li>Natural Language Processing (NLP)</li>
+          <li>Data Analysis and Visualization</li>
+          <li>Data Engineering Fundamentals</li>
+          <li>Data Integration and Processing</li>
+          <li>Predictive Modeling</li>
+          <li>Python, Pandas and NumPy</li>
+          <li>Scikit-learn</li>
+        </ul>
+      </article>
 
-<article class="card">
-<h3>Artificial Intelligence &amp; Data Engineering</h3>
-<ul>
-<li>Artificial Intelligence Fundamentals</li>
-<li>Machine Learning Algorithms</li>
-<li>Data Preprocessing and Cleaning</li>
-<li>Feature Engineering</li>
-<li>Model Training and Evaluation</li>
-<li>Natural Language Processing (NLP)</li>
-<li>Data Analysis and Visualization</li>
-<li>Data Engineering Fundamentals</li>
-<li>Data Integration and Processing</li>
-<li>Predictive Modeling</li>
-<li>Python, Pandas and NumPy</li>
-<li>Scikit-learn</li>
-</ul>
-</article>
-
-<article class="card">
-<h3>Professional &amp; Digital Tools</h3>
-<ul>
-<li>Microsoft Excel and Advanced Formulas</li>
-<li>Excel Automation and VBA Fundamentals</li>
-<li>Google Colab</li>
-<li>Visual Studio Code</li>
-<li>GitHub and GitHub Pages</li>
-<li>Jupyter Notebook</li>
-<li>Google Workspace</li>
-<li>Financial Documentation</li>
-<li>Problem Solving and Analytical Thinking</li>
-<li>Technical Documentation</li>
-</ul>
-</article>
-
-</div>
-</div>
+      <article class="card">
+        <h3>Professional &amp; Digital Tools</h3>
+        <ul>
+          <li>Microsoft Excel and Advanced Formulas</li>
+          <li>Excel Automation and VBA Fundamentals</li>
+          <li>Google Colab</li>
+          <li>Visual Studio Code</li>
+          <li>GitHub and GitHub Pages</li>
+          <li>Jupyter Notebook</li>
+          <li>Google Workspace</li>
+          <li>Financial Documentation</li>
+          <li>Problem Solving and Analytical Thinking</li>
+          <li>Technical Documentation</li>
+        </ul>
+      </article>
+    </div>
+  </div>
 </section>
 
 <section id="projects">
-<div class="container">
-<h2 class="section-title">My <span>Projects</span></h2>
-<p class="about-text" style="margin-bottom:30px">A selection of my work combining accounting, programming, artificial intelligence, machine learning, and data science.</p>
-<div class="grid">
+  <div class="container">
+    <h2 class="section-title">My <span>Projects</span></h2>
+    <p class="about-text" style="margin-bottom:30px">A selection of my work combining accounting, programming, artificial intelligence, machine learning, and data science.</p>
 
-<article class="card project-card">
-<span class="project-status">ACCOUNTING AUTOMATION</span>
-<h3>Smart Bank Reconciliation System</h3>
-<p>A financial automation application designed to compare bank statements with company records, identify matching transactions, detect discrepancies, and generate reconciliation reports.</p>
-<p><strong>Technologies:</strong> Python, Pandas, Excel, Gradio.</p>
-<div class="project-links">
-<a href="https://github.com/Dawit360/reconciliation-app" target="_blank" rel="noopener">GitHub Repository ↗</a>
-</div>
-</article>
+    <div class="grid">
+      <article class="card project-card">
+        <span class="project-status">ACCOUNTING AUTOMATION</span>
+        <h3>Smart Bank Reconciliation System</h3>
+        <p>A financial automation application designed to compare bank statements with company records, identify matching transactions, detect discrepancies, and generate reconciliation reports.</p>
+        <p><strong>Technologies:</strong> Python, Pandas, Excel, Gradio.</p>
+        <div class="project-links">
+          <a href="https://github.com/Dawit360/reconciliation-app" target="_blank" rel="noopener noreferrer">GitHub Repository ↗</a>
+        </div>
+      </article>
 
-<article class="card project-card">
-<span class="project-status">MACHINE LEARNING</span>
-<h3>House Price Prediction</h3>
-<p>A machine learning project that predicts house prices using data processing, model training, and a web-based application interface.</p>
-<p><strong>Technologies:</strong> Python, Machine Learning, Flask.</p>
-<div class="project-links">
-<a href="https://github.com/Dawit360/House-Price-prediction" target="_blank" rel="noopener">GitHub Repository ↗</a>
-</div>
-</article>
+      <article class="card project-card">
+        <span class="project-status">MACHINE LEARNING</span>
+        <h3>House Price Prediction</h3>
+        <p>A machine learning project that predicts house prices using data processing, model training, and a web-based application interface.</p>
+        <p><strong>Technologies:</strong> Python, Machine Learning, Flask.</p>
+        <div class="project-links">
+          <a href="https://github.com/Dawit360/House-Price-prediction" target="_blank" rel="noopener noreferrer">GitHub Repository ↗</a>
+        </div>
+      </article>
 
-<article class="card project-card">
-<span class="project-status">NATURAL LANGUAGE PROCESSING</span>
-<h3>SMS Spam Classification</h3>
-<p>A text classification project that identifies spam and normal messages using natural language processing and machine learning techniques.</p>
-<p><strong>Technologies:</strong> Python, TF-IDF, NLP, LinearSVC.</p>
-<div class="project-links">
-<a href="https://github.com/Dawit360/-Message-classification-app-spam-Normal-" target="_blank" rel="noopener">GitHub Repository ↗</a>
-</div>
-</article>
+      <article class="card project-card">
+        <span class="project-status">NATURAL LANGUAGE PROCESSING</span>
+        <h3>SMS Spam Classification</h3>
+        <p>A text classification project that identifies spam and normal messages using natural language processing and machine learning techniques.</p>
+        <p><strong>Technologies:</strong> Python, TF-IDF, NLP, LinearSVC.</p>
+        <div class="project-links">
+          <a href="https://github.com/Dawit360/-Message-classification-app-spam-Normal-" target="_blank" rel="noopener noreferrer">GitHub Repository ↗</a>
+        </div>
+      </article>
 
-<article class="card project-card featured-project">
-<span class="project-status">QIYAS HACKATHON 2026 · FEATURED MVP</span>
-<h3>Ethiopian Crop Yield Prediction App</h3>
-<p>An agricultural intelligence application developed for the Qiyas Hackathon 2026. It applies machine learning and agricultural data to forecast crop yields across Ethiopia, supporting data-driven agricultural planning.</p>
-<p><strong>Contribution:</strong> Data Engineering and Pipeline Development, agricultural data preparation, data integration, weather-data processing, feature engineering, and machine learning development.</p>
-<p><strong>Dataset:</strong> 15,090 training observations covering five Ethiopian regions and five major crops: barley, maize, sorghum, teff, and wheat.</p>
-<p><strong>Technologies:</strong> Python, Pandas, NumPy, Scikit-learn, Machine Learning, Data Engineering, Streamlit.</p>
-<div class="project-links">
-<a href="https://nahom-abraham-jr.github.io/Crop_yield_forcast/" target="_blank" rel="noopener">Live MVP Demo ↗</a>
-</div>
-</article>
-
-</div>
-</div>
+      <article class="card project-card featured-project">
+        <span class="project-status">QIYAS HACKATHON 2026 · FEATURED MVP</span>
+        <h3>Ethiopian Crop Yield Prediction App</h3>
+        <p>An agricultural intelligence application developed for the Qiyas Hackathon 2026. It applies machine learning and agricultural data to forecast crop yields across Ethiopia, supporting data-driven agricultural planning.</p>
+        <p><strong>Contribution:</strong> Data Engineering and Pipeline Development, agricultural data preparation, data integration, weather-data processing, feature engineering, and machine learning development.</p>
+        <p><strong>Dataset:</strong> 15,090 training observations covering five Ethiopian regions and five major crops: barley, maize, sorghum, teff, and wheat.</p>
+        <p><strong>Technologies:</strong> Python, Pandas, NumPy, Scikit-learn, Machine Learning, Data Engineering, Streamlit.</p>
+        <div class="project-links">
+          <a href="https://nahom-abraham-jr.github.io/Crop_yield_forcast/" target="_blank" rel="noopener noreferrer">Live MVP Demo ↗</a>
+          <a href="https://github.com/nahom-abraham-jr/Crop_yield_forcast" target="_blank" rel="noopener noreferrer">Project Repository ↗</a>
+        </div>
+      </article>
+    </div>
+  </div>
 </section>
 
 <section id="documents">
-<div class="container">
-<h2 class="section-title">My <span>Documents &amp; Certificates</span></h2>
-<div class="card documents">
+  <div class="container">
+    <h2 class="section-title">My <span>Documents &amp; Certificates</span></h2>
+    <div class="card documents">
 
-<div class="document-row">
-<span>📄 Curriculum Vitae</span>
-<span class="doc-actions">
-<a href="./Dawit_Birhanu_Mulu_CV.pdf" target="_blank" rel="noopener">View</a>
-<a href="./Dawit_Birhanu_Mulu_CV.pdf" download>Download</a>
-</span>
-</div>
+      <div class="document-row">
+        <span>📄 Curriculum Vitae</span>
+        <span class="doc-actions">
+          <a href="./viewer.html?file=Dawit_Birhanu_Mulu_CV.pdf&amp;title=Curriculum%20Vitae">View</a>
+          <a href="./Dawit_Birhanu_Mulu_CV.pdf" download>Download</a>
+        </span>
+      </div>
 
-<div class="document-row">
-<span>🎓 BA Accounting and Finance Certificate</span>
-<span class="doc-actions">
-<a href="./viewer.html?file=BA_Accounting_and_Finance_Certificate.pdf&amp;title=BA%20Accounting%20and%20Finance%20Certificate">View</a>
-<a href="./BA_Accounting_and_Finance_Certificate.pdf" download>Download</a>
-</span>
-</div>
+      <div class="document-row">
+        <span>🎓 BA Accounting and Finance Certificate</span>
+        <span class="doc-actions">
+          <a href="./viewer.html?file=BA_Accounting_and_Finance_Certificate.pdf&amp;title=BA%20Accounting%20and%20Finance%20Certificate">View</a>
+          <a href="./BA_Accounting_and_Finance_Certificate.pdf" download>Download</a>
+        </span>
+      </div>
 
-<div class="document-row">
-<span>🎓 Computer Science Certificate</span>
-<span class="doc-actions">
-<a href="./viewer.html?file=Computer_Science_Certificate.pdf&amp;title=Computer%20Science%20Certificate">View</a>
-<a href="./Computer_Science_Certificate.pdf" download>Download</a>
-</span>
-</div>
+      <div class="document-row">
+        <span>🎓 Computer Science Certificate</span>
+        <span class="doc-actions">
+          <a href="./viewer.html?file=Computer_Science_Certificate.pdf&amp;title=Computer%20Science%20Certificate">View</a>
+          <a href="./Computer_Science_Certificate.pdf" download>Download</a>
+        </span>
+      </div>
 
-<div class="document-row">
-<span>🏅 Advanced Digital Skills Certificate</span>
-<span class="doc-actions">
-<a href="./Advanced_Digital_Skills_Certificate.jpg" target="_blank" rel="noopener">View</a>
-<a href="./Advanced_Digital_Skills_Certificate.jpg" download>Download</a>
-</span>
-</div>
+      <div class="document-row">
+        <span>🏅 Advanced Digital Skills Certificate</span>
+        <span class="doc-actions">
+          <a href="./viewer.html?file=Advanced_Digital_Skills_Certificate.jpg&amp;title=Advanced%20Digital%20Skills%20Certificate">View</a>
+          <a href="./Advanced_Digital_Skills_Certificate.jpg" download>Download</a>
+        </span>
+      </div>
 
-<div class="document-row">
-<span>🏆 Hackathon Participation Certificate</span>
-<span class="doc-actions">
-<a href="./Hackathon_Participation_Certificate.jpg" target="_blank" rel="noopener">View</a>
-<a href="./Hackathon_Participation_Certificate.jpg" download>Download</a>
-</span>
-</div>
+      <div class="document-row">
+        <span>🏆 Hackathon Participation Certificate</span>
+        <span class="doc-actions">
+          <a href="./viewer.html?file=Hackathon_Participation_Certificate.jpg&amp;title=Hackathon%20Participation%20Certificate">View</a>
+          <a href="./Hackathon_Participation_Certificate.jpg" download>Download</a>
+        </span>
+      </div>
 
-<div class="document-row">
-<span>📄 Internship Certificate</span>
-<span class="doc-actions">
-<a href="./viewer.html?file=Internship_Certificate.pdf&amp;title=Internship%20Certificate">View</a>
-<a href="./Internship_Certificate.pdf" download>Download</a>
-</span>
-</div>
+      <div class="document-row">
+        <span>📄 Internship Certificate</span>
+        <span class="doc-actions">
+          <a href="./viewer.html?file=Internship_Certificate.pdf&amp;title=Internship%20Certificate">View</a>
+          <a href="./Internship_Certificate.pdf" download>Download</a>
+        </span>
+      </div>
 
-<div class="document-row">
-<span>📄 Peachtree Training Certificate</span>
-<span class="doc-actions">
-<a href="./viewer.html?file=Peachtree_Training_Certificate.pdf&amp;title=Peachtree%20Training%20Certificate">View</a>
-<a href="./Peachtree_Training_Certificate.pdf" download>Download</a>
-</span>
-</div>
+      <div class="document-row">
+        <span>📄 Peachtree Training Certificate</span>
+        <span class="doc-actions">
+          <a href="./viewer.html?file=Peachtree_Training_Certificate.pdf&amp;title=Peachtree%20Training%20Certificate">View</a>
+          <a href="./Peachtree_Training_Certificate.pdf" download>Download</a>
+        </span>
+      </div>
 
-</div>
-</div>
+    </div>
+  </div>
 </section>
 
 <section id="contact">
-<div class="container contact">
-<h2 class="section-title">Get In <span>Touch</span></h2>
-<p class="contact-intro">Interested in working together, discussing a project, or exploring professional opportunities?</p>
-
-<div class="contact-list">
-
-<a class="contact-link" href="mailto:dawitbirahnu7799@gmail.com">
-✉ Email: dawitbirahnu7799@gmail.com
-</a>
-
-<a class="contact-link" href="tel:+251922513570">
-☎ 0922513570
-</a>
-
-<a class="contact-link" href="tel:+251930289797">
-☎ 0930289797
-</a>
-
-<a class="contact-link" href="https://github.com/Dawit360" target="_blank" rel="noopener">
-GitHub ↗
-</a>
-
-<a class="contact-link" href="https://t.me/User_somebody" target="_blank" rel="noopener">
-Telegram ↗
-</a>
-
-<a class="contact-link" href="https://www.linkedin.com/in/dawit-birhanu-943970335?trk=contact-info" target="_blank" rel="noopener">
-LinkedIn ↗
-</a>
-
-</div>
-</div>
+  <div class="container contact">
+    <h2 class="section-title">Get In <span>Touch</span></h2>
+    <p class="contact-intro">Interested in working together, discussing a project, or exploring professional opportunities?</p>
+    <div class="contact-list">
+      <a class="contact-link" href="mailto:dawitbirahnu7799@gmail.com">✉ Email: dawitbirahnu7799@gmail.com</a>
+      <a class="contact-link" href="tel:+251922513570">☎ 0922513570</a>
+      <a class="contact-link" href="tel:+251930289797">☎ 0930289797</a>
+      <a class="contact-link" href="https://github.com/Dawit360" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      <a class="contact-link" href="https://t.me/User_somebody" target="_blank" rel="noopener noreferrer">Telegram ↗</a>
+      <a class="contact-link" href="https://www.linkedin.com/in/dawit-birhanu-943970335?trk=contact-info" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+    </div>
+  </div>
 </section>
-
 </main>
 
 <footer>© <span id="year"></span> Dawit Birhanu Mulu · Dawit360</footer>
@@ -410,18 +492,19 @@ const menuBtn = document.getElementById("menuBtn");
 const navLinks = document.getElementById("navLinks");
 
 menuBtn.addEventListener("click", () => {
- const isOpen = navLinks.classList.toggle("active");
- menuBtn.setAttribute("aria-expanded", String(isOpen));
+  const isOpen = navLinks.classList.toggle("active");
+  menuBtn.setAttribute("aria-expanded", String(isOpen));
 });
 
 navLinks.querySelectorAll("a").forEach(link => {
- link.addEventListener("click", () => {
-  navLinks.classList.remove("active");
-  menuBtn.setAttribute("aria-expanded", "false");
- });
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("active");
+    menuBtn.setAttribute("aria-expanded", "false");
+  });
 });
 
 document.getElementById("year").textContent = new Date().getFullYear();
 </script>
 </body>
-</html>
+ </html>
+ 
