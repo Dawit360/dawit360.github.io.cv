@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="description" content="View the curriculum vitae of Dawit Birhanu Mulu.">
+  <meta name="robots" content="noindex">
+  <title>CV Viewer | Dawit Birhanu Mulu</title>
+
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="stylesheet" href="./viewer.css">
+  <script src="./viewer.js" defer></script>
+</head>
+
+<body>
+  <header class="viewer-header">
+    <div class="viewer-title">Dawit <span>Birhanu Mulu</span> · CV</div>
+
+    <div class="toolbar">
+      <a class="toolbar-link" href="./index.html#documents">← Back</a>
+
+      <button id="prevPage" type="button" disabled aria-label="Previous page">Previous</button>
+      <span class="page-status" id="pageStatus" aria-live="polite">Page 0 / 0</span>
+      <button id="nextPage" type="button" disabled aria-label="Next page">Next</button>
+
+      <button id="zoomOut" type="button" disabled aria-label="Zoom out">−</button>
+      <button id="zoomReset" type="button" disabled aria-label="Reset zoom">100%</button>
+      <button id="zoomIn" type="button" disabled aria-label="Zoom in">+</button>
+
+      <a class="toolbar-link download-link" id="downloadLink"
+         href="./Dawit_Birhanu_Mulu_CV.pdf"
+         download="Dawit_Birhanu_Mulu_CV.pdf">Download</a>
+    </div>
+  </header>
+
+  <main>
+    <div id="loading" role="status">
+      <div class="spinner"></div>
+      <p>Loading CV…</p>
+    </div>
+
+    <div id="errorMessage" role="alert" hidden></div>
+
+    <div id="pdfContainer" aria-label="CV document pages" hidden></div>
+  </main>
+
+  <noscript>
+    <p style="padding:30px;text-align:center">
+      JavaScript is needed to preview the CV here.
+      <a href="./Dawit_Birhanu_Mulu_CV.pdf" style="color:#00eaff">Open the PDF directly</a>.
+    </p>
+  </noscript>
+</body>
+</html>
