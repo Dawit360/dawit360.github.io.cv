@@ -3,78 +3,77 @@
 
 document.addEventListener("DOMContentLoaded", () => {
 
-  // COPYRIGHT YEAR
+  // 1. AUTOMATIC COPYRIGHT YEAR
   const year = document.getElementById("year");
 
   if (year) {
     year.textContent = new Date().getFullYear();
   }
 
-  // MOBILE NAVIGATION
+  // 2. MOBILE NAVIGATION
   const menuToggle = document.getElementById("menuToggle");
   const navLinks = document.getElementById("navLinks");
 
   if (menuToggle && navLinks) {
 
-    menuToggle.addEventListener("click", () => {
+    const closeMenu = () => {
+      navLinks.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.setAttribute("aria-label", "Open navigation menu");
+    };
+
+    menuToggle.addEventListener("click", (event) => {
+      event.stopPropagation();
+
       const isOpen = navLinks.classList.toggle("open");
 
       menuToggle.setAttribute("aria-expanded", String(isOpen));
-
       menuToggle.setAttribute(
         "aria-label",
         isOpen ? "Close navigation menu" : "Open navigation menu"
       );
     });
 
+    // Close menu after selecting a navigation link
     navLinks.querySelectorAll("a").forEach(link => {
-      link.addEventListener("click", () => {
-        navLinks.classList.remove("open");
-
-        menuToggle.setAttribute("aria-expanded", "false");
-        menuToggle.setAttribute(
-          "aria-label",
-          "Open navigation menu"
-        );
-      });
+      link.addEventListener("click", closeMenu);
     });
 
-    // Close menu when tapping outside navigation
-    document.addEventListener("click", event => {
-      const clickedInside =
-        navLinks.contains(event.target) ||
-        menuToggle.contains(event.target);
+    // Close menu when tapping outside
+    document.addEventListener("click", (event) => {
+      if (
+        !navLinks.contains(event.target) &&
+        !menuToggle.contains(event.target)
+      ) {
+        closeMenu();
+      }
+    });
 
-      if (!clickedInside) {
-        navLinks.classList.remove("open");
-        menuToggle.setAttribute("aria-expanded", "false");
-        menuToggle.setAttribute(
-          "aria-label",
-          "Open navigation menu"
-        );
+    // Close menu with Escape key
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        closeMenu();
       }
     });
   }
 
-  // ACTIVE NAVIGATION LINK
+  // 3. ACTIVE NAVIGATION LINK
   const sections = document.querySelectorAll("main section[id]");
-  const links = document.querySelectorAll(".nav-links a");
+  const navigationLinks = document.querySelectorAll(".nav-links a");
 
-  if ("IntersectionObserver" in window) {
+  if ("IntersectionObserver" in window && sections.length) {
 
-    const observer = new IntersectionObserver(entries => {
+    const observer = new IntersectionObserver((entries) => {
 
       entries.forEach(entry => {
 
         if (entry.isIntersecting) {
 
-          links.forEach(link => {
+          navigationLinks.forEach(link => {
+            const isActive =
+              link.getAttribute("href") === `#${entry.target.id}`;
 
-            const active =
-              link.getAttribute("href") === "#" + entry.target.id;
-
-            link.classList.toggle("active", active);
-
+            link.classList.toggle("active", isActive);
           });
 
         }
@@ -82,16 +81,17 @@ document.addEventListener("DOMContentLoaded", () => {
       });
 
     }, {
-      rootMargin: "-25% 0px -65% 0px"
+      rootMargin: "-25% 0px -65% 0px",
+      threshold: 0
     });
 
     sections.forEach(section => observer.observe(section));
   }
 
-  // SMOOTH SCROLL FOR INTERNAL LINKS
+  // 4. INTERNAL PAGE NAVIGATION
   document.querySelectorAll('a[href^="#"]').forEach(link => {
 
-    link.addEventListener("click", event => {
+    link.addEventListener("click", (event) => {
 
       const targetId = link.getAttribute("href");
 
@@ -99,18 +99,21 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const target = document.querySelector(targetId);
 
-      if (target) {
-        event.preventDefault();
+      if (!target) return;
 
-        target.scrollIntoView({
-          behavior: "smooth",
-          block: "start"
-        });
-      }
+      event.preventDefault();
+
+      const reduceMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches;
+
+      target.scrollIntoView({
+        behavior: reduceMotion ? "auto" : "smooth",
+        block: "start"
+      });
 
     });
 
   });
 
 });
-    
