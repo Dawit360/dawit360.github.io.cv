@@ -1,3 +1,8 @@
+
+/* =====================================
+   1. ROOT VARIABLES & RESET
+===================================== */
+
 :root {
   --bg: #060b18;
   --bg-soft: #0a1426;
@@ -55,7 +60,7 @@ button {
 }
 
 /* =====================================
-   SECTIONS — ALWAYS-ON GLOW
+   2. GLOBAL SECTIONS
 ===================================== */
 
 section {
@@ -94,7 +99,7 @@ section {
 }
 
 /* =====================================
-   NAVIGATION
+   3. NAVIGATION
 ===================================== */
 
 .header {
@@ -156,7 +161,7 @@ section {
 }
 
 /* =====================================
-   HERO
+   4. HERO
 ===================================== */
 
 .hero {
@@ -212,7 +217,7 @@ section {
 }
 
 /* =====================================
-   PERFECT PROFILE CIRCLE
+   5. PROFILE IMAGE
 ===================================== */
 
 .hero-image {
@@ -225,16 +230,18 @@ section {
   width: 280px;
   height: 280px;
   min-width: 280px;
-  border-radius: 50%;
   aspect-ratio: 1 / 1;
   object-fit: cover;
   object-position: center;
+  border-radius: 50%;
   border: 2px solid rgba(0,234,255,.85);
   box-shadow:
     0 0 12px rgba(0,234,255,.4),
     0 0 28px rgba(0,234,255,.25),
     0 0 48px rgba(0,234,255,.12);
-  transition: box-shadow .3s ease, border-color .3s ease, transform .3s ease;
+  transition: box-shadow .3s ease,
+              border-color .3s ease,
+              transform .3s ease;
 }
 
 .hero-image img:hover {
@@ -247,7 +254,7 @@ section {
 }
 
 /* =====================================
-   BUTTONS
+   6. BUTTONS
 ===================================== */
 
 .btn {
@@ -286,7 +293,7 @@ section {
 }
 
 /* =====================================
-   CARDS — ALWAYS GLOWING
+   7. CARDS
 ===================================== */
 
 .card-grid {
@@ -305,7 +312,9 @@ section {
     0 0 10px rgba(0,234,255,.22),
     0 0 25px rgba(0,234,255,.12),
     var(--shadow);
-  transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease;
+  transition: transform .3s ease,
+              border-color .3s ease,
+              box-shadow .3s ease;
   animation: neonPulse 3s ease-in-out infinite;
 }
 
@@ -337,7 +346,7 @@ section {
 }
 
 /* =====================================
-   ABOUT
+   8. ABOUT
 ===================================== */
 
 .about-content {
@@ -352,7 +361,7 @@ section {
 }
 
 /* =====================================
-   SKILLS
+   9. SKILLS
 ===================================== */
 
 .skills-grid {
@@ -413,7 +422,7 @@ section {
 }
 
 /* =====================================
-   PROJECTS
+   10. PROJECTS
 ===================================== */
 
 .project-card {
@@ -430,7 +439,7 @@ section {
 }
 
 /* =====================================
-   DOCUMENTS
+   11. DOCUMENTS & CERTIFICATES
 ===================================== */
 
 .document-list {
@@ -485,7 +494,97 @@ section {
 }
 
 /* =====================================
-   CONTACT
+   12. CV VIEWER
+===================================== */
+
+.cv-section {
+  width: 100%;
+}
+
+.cv-section .section-title {
+  margin-bottom: 30px;
+}
+
+.cv-actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 25px 0 30px;
+}
+
+.cv-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-width: 175px;
+  padding: 13px 22px;
+  border: 1px solid var(--cyan);
+  border-radius: 10px;
+  background: rgba(0,234,255,.06);
+  color: var(--cyan);
+  font-weight: 700;
+  transition: transform .3s ease,
+              background .3s ease,
+              box-shadow .3s ease;
+}
+
+.cv-btn:hover {
+  transform: translateY(-4px);
+  background: var(--cyan);
+  color: #06111d;
+  box-shadow:
+    0 0 12px var(--cyan),
+    0 0 28px rgba(0,234,255,.65),
+    0 0 45px rgba(0,234,255,.3);
+}
+
+.cv-viewer {
+  width: 100%;
+  max-width: 1050px;
+  height: 850px;
+  margin: 0 auto;
+  overflow: hidden;
+  border: 1px solid rgba(0,234,255,.45);
+  border-radius: 16px;
+  background: #101e35;
+  box-shadow:
+    0 0 12px rgba(0,234,255,.18),
+    0 0 30px rgba(0,234,255,.12);
+  transition: border-color .3s ease, box-shadow .3s ease;
+}
+
+.cv-viewer:hover {
+  border-color: var(--cyan);
+  box-shadow:
+    0 0 18px rgba(0,234,255,.35),
+    0 0 45px rgba(0,234,255,.2);
+}
+
+.cv-viewer iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #fff;
+}
+
+.cv-fallback {
+  margin-top: 20px;
+  text-align: center;
+  color: var(--muted);
+}
+
+.cv-fallback a {
+  color: var(--cyan);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* =====================================
+   13. CONTACT
 ===================================== */
 
 .contact-content {
@@ -538,7 +637,7 @@ section {
 }
 
 /* =====================================
-   FOOTER
+   14. FOOTER
 ===================================== */
 
 .footer {
@@ -552,7 +651,7 @@ section {
 }
 
 /* =====================================
-   ALWAYS-ON NEON ANIMATION
+   15. NEON ANIMATION
 ===================================== */
 
 @keyframes neonPulse {
@@ -573,7 +672,7 @@ section {
 }
 
 /* =====================================
-   RESPONSIVE
+   16. RESPONSIVE TABLET
 ===================================== */
 
 @media (max-width: 900px) {
@@ -589,6 +688,10 @@ section {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* =====================================
+   17. RESPONSIVE MOBILE
+===================================== */
 
 @media (max-width: 700px) {
   section {
@@ -654,10 +757,7 @@ section {
 
   .card-grid,
   .document-list,
-  .contact-grid {
-    grid-template-columns: 1fr;
-  }
-
+  .contact-grid,
   .skills-grid {
     grid-template-columns: 1fr;
   }
@@ -666,7 +766,25 @@ section {
     align-items: flex-start;
     flex-direction: column;
   }
+
+  .cv-viewer {
+    height: 650px;
+    border-radius: 10px;
+  }
+
+  .cv-actions {
+    flex-direction: column;
+  }
+
+  .cv-btn {
+    width: 100%;
+    max-width: 320px;
+  }
 }
+
+/* =====================================
+   18. SMALL MOBILE
+===================================== */
 
 @media (max-width: 380px) {
   .container {
@@ -681,10 +799,14 @@ section {
     padding: 10px 15px;
     font-size: .9rem;
   }
+
+  .cv-viewer {
+    height: 550px;
+  }
 }
 
 /* =====================================
-   ACCESSIBILITY
+   19. ACCESSIBILITY
 ===================================== */
 
 a:focus-visible,
@@ -700,7 +822,8 @@ button:focus-visible {
   .document-item:hover,
   .contact-item:hover,
   .btn:hover,
-  .hero-image img:hover {
+  .hero-image img:hover,
+  .cv-btn:hover {
     transform: none;
   }
 }
@@ -716,4 +839,4 @@ button:focus-visible {
     animation: none !important;
     transition-duration: .01ms !important;
   }
-                    }
+}
