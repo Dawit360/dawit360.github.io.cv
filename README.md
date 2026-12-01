@@ -6,7 +6,6 @@ My goal is to combine finance and technology to develop practical solutions, aut
 
 🌐 Live Portfolio
 GitHub: https://github.com/Dawit360
-
 👨‍💻 About Me
 
 I have an academic background in Accounting and Finance and Computer Science, with additional professional training in AI and Data Engineering through the EASE-QIYAS Advanced Digital Skills Bootcamp.
