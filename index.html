@@ -12,6 +12,7 @@
 
   <link rel="stylesheet" href="style.css">
   <link rel="icon" href="pro.png" type="image/png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
 
 <body>
@@ -46,7 +47,6 @@
     </nav>
   </header>
 
-
   <main>
 
     <!-- HERO -->
@@ -54,6 +54,7 @@
       <div class="container hero-content">
 
         <div class="hero-text">
+
           <p class="eyebrow">Welcome to my portfolio</p>
 
           <h1>
@@ -75,20 +76,19 @@
           </p>
 
           <div class="hero-actions">
-            
-<a
-  class="btn"
-  href="./Dawit_Birhanu_Mulu_CV.pdf"
-  target="_blank"
-  rel="noopener noreferrer">
-  <i class="fas fa-eye"></i>
-  View My CV
-</a>
-            
+
+            <!-- VIEW CV: OPENS THE PDF.JS VIEWER -->
+            <a
+              class="btn"
+              href="./viewer.html?file=Dawit_Birhanu_Mulu_CV.pdf">
+              <i class="fas fa-eye"></i>
+              View My CV
+            </a>
 
             <a class="btn btn-outline" href="#contact">
               Contact Me
             </a>
+
           </div>
         </div>
 
@@ -102,7 +102,6 @@
 
       </div>
     </section>
-
 
     <!-- ABOUT -->
     <section id="about">
@@ -145,7 +144,6 @@
       </div>
     </section>
 
-
     <!-- EDUCATION -->
     <section id="education">
       <div class="container">
@@ -172,9 +170,7 @@
 
           <article class="card">
             <h3>Computer Science Graduate</h3>
-            <p>
-              St. Mary's University
-            </p>
+            <p>St. Mary's University</p>
             <p>
               Academic background in programming, algorithms,
               data structures, software development and computer systems.
@@ -183,9 +179,7 @@
 
           <article class="card">
             <h3>AI and Data Engineering Training</h3>
-            <p>
-              Qiyas-AAU Training Program
-            </p>
+            <p>Qiyas-AAU Training Program</p>
             <p>
               Practical training in artificial intelligence,
               data engineering, Python and machine learning.
@@ -206,7 +200,6 @@
         </div>
       </div>
     </section>
-
 
     <!-- EXPERIENCE -->
     <section id="experience">
@@ -253,7 +246,6 @@
         </div>
       </div>
     </section>
-
 
     <!-- SKILLS -->
     <section id="skills">
@@ -352,7 +344,6 @@
       </div>
     </section>
 
-
     <!-- PROJECTS -->
     <section id="projects">
       <div class="container">
@@ -397,7 +388,6 @@
             </div>
           </article>
 
-
           <article class="card project-card">
             <h3>Bank Reconciliation Application</h3>
 
@@ -418,7 +408,6 @@
             </div>
           </article>
 
-
           <article class="card project-card">
             <h3>House Price Prediction</h3>
 
@@ -437,7 +426,6 @@
               </a>
             </div>
           </article>
-
 
           <article class="card project-card">
             <h3>SMS Spam Classification</h3>
@@ -458,18 +446,16 @@
             </div>
           </article>
 
-
           <article class="card project-card">
             <h3>Accessible Intelligent Assistant</h3>
 
-                  
-<p>
-  An Android-based offline AI assistant currently under development,
-  designed to help people with disabilities perform everyday tasks.
-  Supports accessible digital assistance in Amharic and English,
-  with a focus on low-resource communities.
-</p>
-
+            <p>
+              An Android-based offline AI assistant currently under
+              development, designed to help people with disabilities
+              perform everyday tasks. Supports accessible digital
+              assistance in Amharic and English, with a focus on
+              low-resource communities.
+            </p>
 
             <p>
               Features include Talk, Camera, Read Text, Navigate,
@@ -480,165 +466,161 @@
         </div>
       </div>
     </section>
-    
-<!-- DOCUMENTS AND CERTIFICATES -->
-<section id="documents" class="documents-section">
-  <div class="container">
 
-    <div class="section-title">
-      <h2>CV & <span>Certificates</span></h2>
-      <p>View my professional documents and academic qualifications.</p>
-    </div>
-<!-- PROFESSIONAL CV -->
-<section id="cv" class="cv-section">
+    <!-- DOCUMENTS AND CERTIFICATES -->
+    <section id="documents" class="documents-section">
+      <div class="container">
 
-  <div class="section-heading">
-    <h2>My Curriculum Vitae</h2>
-    <p>View or download my professional CV.</p>
-  </div>
-
-  <!-- CV BUTTONS -->
-  <div class="cv-actions">
-
-    <a
-      href="./Dawit_Birhanu_Mulu_CV.pdf"
-      target="_blank"
-      rel="noopener noreferrer"
-      class="cv-btn cv-view-btn">
-      <i class="fas fa-eye"></i> View CV
-    </a>
-
-    <a
-      href="./Dawit_Birhanu_Mulu_CV.pdf"
-      download="Dawit_Birhanu_Mulu_CV.pdf"
-      class="cv-btn cv-download-btn">
-      <i class="fas fa-download"></i> Download CV
-    </a>
-
-  </div>
-
-  <!-- LIVE PDF DISPLAY -->
-  <div class="cv-viewer">
-    <iframe
-      src="./Dawit_Birhanu_Mulu_CV.pdf#toolbar=1&navpanes=0"
-      title="Dawit Birhanu Mulu CV"
-      width="100%"
-      height="850">
-    </iframe>
-  </div>
-
-</section>
-    
-    <!-- CERTIFICATES -->
-    <div class="document-list">
-
-      <!-- ACCOUNTING AND FINANCE -->
-      <article class="document-item">
-        <div>
-          <h3>BA Accounting and Finance Certificate</h3>
-          <p>Addis Ababa University</p>
+        <div class="section-title">
+          <h2>CV & <span>Certificates</span></h2>
+          <p>View my professional documents and academic qualifications.</p>
         </div>
-        <div class="document-actions">
-          <a
-            class="btn"
-            href="./BA_Accounting_and_Finance_Certificate.png"
-            target="_blank"
-            rel="noopener noreferrer">
-            <i class="fas fa-eye"></i> View Certificate
-          </a>
-        </div>
-      </article>
 
-      <!-- COMPUTER SCIENCE -->
-      <article class="document-item">
-        <div>
-          <h3>Computer Science Certificate</h3>
-          <p>St. Mary's University</p>
-        </div>
-        <div class="document-actions">
-          <a
-            class="btn"
-            href="./Computer_Science_Certificate.png"
-            target="_blank"
-            rel="noopener noreferrer">
-            <i class="fas fa-eye"></i> View Certificate
-          </a>
-        </div>
-      </article>
+        <!-- PROFESSIONAL CV -->
+        <section id="cv" class="cv-section">
 
-      <!-- ADVANCED DIGITAL SKILLS -->
-      <article class="document-item">
-        <div>
-          <h3>Advanced Digital Skills Certificate</h3>
-          <p>Digital Skills Training</p>
-        </div>
-        <div class="document-actions">
-          <a
-            class="btn"
-            href="./Advanced_Digital_Skills_Certificate.jpg"
-            target="_blank"
-            rel="noopener noreferrer">
-            <i class="fas fa-eye"></i> View Certificate
-          </a>
-        </div>
-      </article>
+          <div class="section-heading">
+            <h2>My Curriculum Vitae</h2>
+            <p>View or download my professional CV.</p>
+          </div>
 
-      <!-- HACKATHON -->
-      <article class="document-item">
-        <div>
-          <h3>Hackathon Participation Certificate</h3>
-          <p>Qiyas-AAU Hackathon 2026</p>
-        </div>
-        <div class="document-actions">
-          <a
-            class="btn"
-            href="./Hackathon_Participation_Certificate.jpg"
-            target="_blank"
-            rel="noopener noreferrer">
-            <i class="fas fa-eye"></i> View Certificate
-          </a>
-        </div>
-      </article>
+          <div class="cv-actions">
 
-      <!-- INTERNSHIP -->
-      <article class="document-item">
-        <div>
-          <h3>Internship Certificate</h3>
-          <p>Professional Experience</p>
-        </div>
-        <div class="document-actions">
-          <a
-            class="btn"
-            href="./Internship_Certificate.png"
-            target="_blank"
-            rel="noopener noreferrer">
-            <i class="fas fa-eye"></i> View Certificate
-          </a>
-        </div>
-      </article>
+            <!-- VIEW CV USING PDF.JS -->
+            <a
+              href="./viewer.html?file=Dawit_Birhanu_Mulu_CV.pdf"
+              class="cv-btn cv-view-btn">
+              <i class="fas fa-eye"></i>
+              View CV
+            </a>
 
-      <!-- PEACHTREE -->
-      <article class="document-item">
-        <div>
-          <h3>Peachtree Training Certificate</h3>
-          <p>Accounting Software Training</p>
-        </div>
-        <div class="document-actions">
-          <a
-            class="btn"
-            href="./Peachtree_Training_Certificate.png"
-            target="_blank"
-            rel="noopener noreferrer">
-            <i class="fas fa-eye"></i> View Certificate
-          </a>
-        </div>
-      </article>
+            <!-- DOWNLOAD CV -->
+            <a
+              href="./Dawit_Birhanu_Mulu_CV.pdf"
+              download="Dawit_Birhanu_Mulu_CV.pdf"
+              class="cv-btn cv-download-btn">
+              <i class="fas fa-download"></i>
+              Download CV
+            </a>
 
-    </div>
-  </div>
-  </section>
-    
-  
+          </div>
+
+          <!-- EMBEDDED PDF.JS VIEWER -->
+          <div class="cv-viewer">
+            <iframe
+              src="./viewer.html?file=Dawit_Birhanu_Mulu_CV.pdf"
+              title="Dawit Birhanu Mulu CV Viewer"
+              width="100%"
+              height="850"
+              loading="lazy"
+              style="border:0; width:100%; min-height:850px; border-radius:10px;">
+            </iframe>
+          </div>
+
+        </section>
+
+        <!-- CERTIFICATES -->
+        <div class="document-list">
+
+          <article class="document-item">
+            <div>
+              <h3>BA Accounting and Finance Certificate</h3>
+              <p>Addis Ababa University</p>
+            </div>
+            <div class="document-actions">
+              <a
+                class="btn"
+                href="./BA_Accounting_and_Finance_Certificate.png"
+                target="_blank"
+                rel="noopener noreferrer">
+                <i class="fas fa-eye"></i> View Certificate
+              </a>
+            </div>
+          </article>
+
+          <article class="document-item">
+            <div>
+              <h3>Computer Science Certificate</h3>
+              <p>St. Mary's University</p>
+            </div>
+            <div class="document-actions">
+              <a
+                class="btn"
+                href="./Computer_Science_Certificate.png"
+                target="_blank"
+                rel="noopener noreferrer">
+                <i class="fas fa-eye"></i> View Certificate
+              </a>
+            </div>
+          </article>
+
+          <article class="document-item">
+            <div>
+              <h3>Advanced Digital Skills Certificate</h3>
+              <p>Digital Skills Training</p>
+            </div>
+            <div class="document-actions">
+              <a
+                class="btn"
+                href="./Advanced_Digital_Skills_Certificate.jpg"
+                target="_blank"
+                rel="noopener noreferrer">
+                <i class="fas fa-eye"></i> View Certificate
+              </a>
+            </div>
+          </article>
+
+          <article class="document-item">
+            <div>
+              <h3>Hackathon Participation Certificate</h3>
+              <p>Qiyas-AAU Hackathon 2026</p>
+            </div>
+            <div class="document-actions">
+              <a
+                class="btn"
+                href="./Hackathon_Participation_Certificate.jpg"
+                target="_blank"
+                rel="noopener noreferrer">
+                <i class="fas fa-eye"></i> View Certificate
+              </a>
+            </div>
+          </article>
+
+          <article class="document-item">
+            <div>
+              <h3>Internship Certificate</h3>
+              <p>Professional Experience</p>
+            </div>
+            <div class="document-actions">
+              <a
+                class="btn"
+                href="./Internship_Certificate.png"
+                target="_blank"
+                rel="noopener noreferrer">
+                <i class="fas fa-eye"></i> View Certificate
+              </a>
+            </div>
+          </article>
+
+          <article class="document-item">
+            <div>
+              <h3>Peachtree Training Certificate</h3>
+              <p>Accounting Software Training</p>
+            </div>
+            <div class="document-actions">
+              <a
+                class="btn"
+                href="./Peachtree_Training_Certificate.png"
+                target="_blank"
+                rel="noopener noreferrer">
+                <i class="fas fa-eye"></i> View Certificate
+              </a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
 
     <!-- CONTACT -->
     <section id="contact">
@@ -672,53 +654,4 @@
             <div class="contact-item">
               <h3>in LinkedIn</h3>
               <a
-                href="https://www.linkedin.com/in/dawit-birhanu-943970335"
-                target="_blank"
-                rel="noopener noreferrer">
-                View LinkedIn Profile
-              </a>
-            </div>
-
-            <div class="contact-item">
-              <h3>☎ Phone</h3>
-              <p>
-                <a href="tel:+251922513570">+251 922 513 570</a><br>
-                <a href="tel:+251930289797">+251 930 289 797</a>
-              </p>
-            </div>
-
-            <div class="contact-item">
-              <h3>⌘ GitHub</h3>
-              <a
-                href="https://github.com/Dawit360"
-                target="_blank"
-                rel="noopener noreferrer">
-                github.com/Dawit360
-              </a>
-            </div>
-
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-  </main>
-
-
-  <!-- FOOTER -->
-  <footer class="footer">
-    <div class="container">
-      <p>
-        © <span id="year"></span> Dawit Birhanu Mulu.
-        All rights reserved.
-      </p>
-      <p>Accounting • Computer Science • AI • Data Engineering</p>
-    </div>
-  </footer>
-
-
-  <script src="main.js" defer></script>
-
-</body>
-</html>
+                href="https://www.
