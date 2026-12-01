@@ -1,66 +1,53 @@
-"use strict";
 
-(() => {
-  /* Mobile menu */
-  const toggle = document.getElementById("menuToggle");
-  const nav = document.getElementById("navLinks");
+document.addEventListener("DOMContentLoaded", () => {
+  const menuToggle = document.getElementById("menuToggle");
+  const navLinks = document.getElementById("navLinks");
+  const year = document.getElementById("year");
 
-  function setMenu(open) {
-    nav.classList.toggle("open", open);
-    toggle.setAttribute("aria-expanded", String(open));
-    toggle.setAttribute("aria-label", open ? "Close navigation menu" : "Open navigation menu");
-    toggle.textContent = open ? "✕" : "☰";
+  if (year) {
+    year.textContent = new Date().getFullYear();
   }
 
-  toggle.addEventListener("click", () => setMenu(!nav.classList.contains("open")));
-  nav.addEventListener("click", e => { if (e.target.closest("a")) setMenu(false); });
-  document.addEventListener("keydown", e => { if (e.key === "Escape") setMenu(false); });
+  if (menuToggle && navLinks) {
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.setAttribute(
+        "aria-label",
+        isOpen ? "Close navigation menu" : "Open navigation menu"
+      );
+    });
 
-  /* Highlight the nav link of the section in view */
-  const links = new Map(
-    [...nav.querySelectorAll("a")].map(a => [a.getAttribute("href").slice(1), a])
-  );
+    navLinks.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Open navigation menu");
+      });
+    });
+  }
+
+  const sections = document.querySelectorAll("main section[id]");
+  const links = document.querySelectorAll(".nav-links a");
 
   if ("IntersectionObserver" in window) {
     const observer = new IntersectionObserver(entries => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        links.forEach(a => a.classList.remove("active"));
-        links.get(entry.target.id)?.classList.add("active");
-      }
-    }, { rootMargin: "-45% 0px -50% 0px" });
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          links.forEach(link => {
+            const active = link.getAttribute("href") ===
+              "#" + entry.target.id;
 
-    links.forEach((_, id) => {
-      const section = document.getElementById(id);
-      if (section) observer.observe(section);
-    });
+            if (active) {
+              link.classList.add("active");
+            } else {
+              link.classList.remove("active");
+            }
+          });
+        }
+      });
+    }, { rootMargin: "-25% 0px -65% 0px" });
+
+    sections.forEach(section => observer.observe(section));
   }
-
-  /* Warm the cache for the CV viewer when someone is about to open it */
-  let prefetched = false;
-  function prefetchViewer() {
-    if (prefetched) return;
-    prefetched = true;
-    [
-      "./viewer.html",
-      "./viewer.css",
-      "./viewer.js",
-      "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"
-    ].forEach(href => {
-      const link = document.createElement("link");
-      link.rel = "prefetch";
-      link.href = href;
-      document.head.appendChild(link);
-    });
-  }
-
-  document.querySelectorAll(".cv-link").forEach(a => {
-    a.addEventListener("pointerenter", prefetchViewer, { once: true });
-    a.addEventListener("touchstart", prefetchViewer, { once: true, passive: true });
-    a.addEventListener("focus", prefetchViewer, { once: true });
-  });
-
-  /* Footer year */
-  const year = document.getElementById("year");
-  if (year) year.textContent = new Date().getFullYear();
-})();
+});
