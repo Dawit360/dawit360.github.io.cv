@@ -4,149 +4,72 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080e1b">
+  <meta name="theme-color" content="#060b18">
+  <meta name="description" content="View the Curriculum Vitae of Dawit Birhanu Mulu.">
 
-  <title>Document Viewer | Dawit Birhanu Mulu</title>
+  <title>Curriculum Vitae | Dawit Birhanu Mulu</title>
 
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      background: #080e1b;
-      color: #edf5ff;
-      font-family: Arial, Helvetica, sans-serif;
-    }
-
-    header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-      padding: 15px 5%;
-      background: #0d1728;
-      border-bottom: 1px solid rgba(255,255,255,.1);
-    }
-
-    header h1 {
-      font-size: 1rem;
-      color: #00eaff;
-    }
-
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .actions a,
-    .actions button {
-      display: inline-block;
-      padding: 9px 14px;
-      border: 1px solid #00eaff;
-      border-radius: 7px;
-      background: transparent;
-      color: #00eaff;
-      text-decoration: none;
-      font-size: .9rem;
-      cursor: pointer;
-    }
-
-    .actions a:hover,
-    .actions button:hover {
-      background: rgba(0,234,255,.12);
-    }
-
-    #documentTitle {
-      padding: 10px 5%;
-      color: #a6b5c9;
-      font-size: .9rem;
-      overflow-wrap: anywhere;
-    }
-
-    main {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      padding: 0 10px 10px;
-    }
-
-    iframe {
-      flex: 1;
-      width: 100%;
-      min-height: 75vh;
-      border: 1px solid rgba(255,255,255,.12);
-      border-radius: 8px;
-      background: white;
-    }
-
-    #message {
-      padding: 30px 15px;
-      text-align: center;
-      color: #ffb7b7;
-    }
-
-    footer {
-      padding: 14px;
-      text-align: center;
-      color: #a6b5c9;
-      font-size: .8rem;
-    }
-
-    @media (max-width: 480px) {
-      header {
-        align-items: flex-start;
-        flex-direction: column;
-      }
-
-      .actions {
-        width: 100%;
-      }
-
-      .actions a,
-      .actions button {
-        flex: 1;
-        text-align: center;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="viewer.css">
 </head>
 
 <body>
 
-  <header>
-    <h1>Dawit Birhanu Mulu | Document Viewer</h1>
+  <header class="viewer-header">
+    <a href="./index.html" class="back-link">← Back to Portfolio</a>
 
-    <div class="actions">
-      <a href="index.html">← Portfolio</a>
-      <a id="downloadLink" href="#" download>Download</a>
+    <h1>Dawit Birhanu Mulu</h1>
+
+    <div class="viewer-actions">
+      <a
+        href="./Dawit_Birhanu_Mulu_CV.pdf"
+        download="Dawit_Birhanu_Mulu_CV.pdf"
+        class="viewer-btn">
+        Download CV
+      </a>
+
+      <a
+        href="./Dawit_Birhanu_Mulu_CV.pdf"
+        target="_blank"
+        rel="noopener"
+        class="viewer-btn viewer-btn-outline">
+        Open PDF
+      </a>
     </div>
   </header>
 
-  <div id="documentTitle">Loading document...</div>
+  <main class="viewer-main">
 
-  <main>
-    <p id="message" role="status" hidden></p>
+    <div class="viewer-heading">
+      <h2>My Curriculum Vitae</h2>
+      <p>Professional background, education, experience and skills.</p>
+    </div>
 
-    <iframe
-      id="pdfViewer"
-      title="PDF document viewer"
-      src="about:blank">
-    </iframe>
+    <div class="pdf-container">
+      <iframe
+        src="./Dawit_Birhanu_Mulu_CV.pdf"
+        title="Dawit Birhanu Mulu Curriculum Vitae"
+        loading="eager">
+      </iframe>
+    </div>
+
+    <p class="viewer-fallback">
+      If the PDF does not display on your device,
+      <a href="./Dawit_Birhanu_Mulu_CV.pdf" target="_blank" rel="noopener">
+        open the CV directly
+      </a>
+      or download it.
+    </p>
+
   </main>
 
   <footer>
-    © <span id="year"></span> Dawit Birhanu Mulu
+    © <span id="year"></span> Dawit Birhanu Mulu. All rights reserved.
   </footer>
 
-  <script src="viewer.js" defer></script>
+  <script>
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+  </script>
 
 </body>
 </html>
