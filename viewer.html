@@ -1,55 +1,152 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b1020">
-  <meta name="description" content="View the curriculum vitae of Dawit Birhanu Mulu.">
-  <meta name="robots" content="noindex">
-  <title>CV Viewer | Dawit Birhanu Mulu</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080e1b">
 
-  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-  <link rel="stylesheet" href="./viewer.css">
-  <script src="./viewer.js" defer></script>
+  <title>Document Viewer | Dawit Birhanu Mulu</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: #080e1b;
+      color: #edf5ff;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 15px 5%;
+      background: #0d1728;
+      border-bottom: 1px solid rgba(255,255,255,.1);
+    }
+
+    header h1 {
+      font-size: 1rem;
+      color: #00eaff;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .actions a,
+    .actions button {
+      display: inline-block;
+      padding: 9px 14px;
+      border: 1px solid #00eaff;
+      border-radius: 7px;
+      background: transparent;
+      color: #00eaff;
+      text-decoration: none;
+      font-size: .9rem;
+      cursor: pointer;
+    }
+
+    .actions a:hover,
+    .actions button:hover {
+      background: rgba(0,234,255,.12);
+    }
+
+    #documentTitle {
+      padding: 10px 5%;
+      color: #a6b5c9;
+      font-size: .9rem;
+      overflow-wrap: anywhere;
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 0 10px 10px;
+    }
+
+    iframe {
+      flex: 1;
+      width: 100%;
+      min-height: 75vh;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 8px;
+      background: white;
+    }
+
+    #message {
+      padding: 30px 15px;
+      text-align: center;
+      color: #ffb7b7;
+    }
+
+    footer {
+      padding: 14px;
+      text-align: center;
+      color: #a6b5c9;
+      font-size: .8rem;
+    }
+
+    @media (max-width: 480px) {
+      header {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .actions {
+        width: 100%;
+      }
+
+      .actions a,
+      .actions button {
+        flex: 1;
+        text-align: center;
+      }
+    }
+  </style>
 </head>
 
 <body>
-  <header class="viewer-header">
-    <div class="viewer-title">Dawit <span>Birhanu Mulu</span> · CV</div>
 
-    <div class="toolbar">
-      <a class="toolbar-link" href="./index.html#documents">← Back</a>
+  <header>
+    <h1>Dawit Birhanu Mulu | Document Viewer</h1>
 
-      <button id="prevPage" type="button" disabled aria-label="Previous page">Previous</button>
-      <span class="page-status" id="pageStatus" aria-live="polite">Page 0 / 0</span>
-      <button id="nextPage" type="button" disabled aria-label="Next page">Next</button>
-
-      <button id="zoomOut" type="button" disabled aria-label="Zoom out">−</button>
-      <button id="zoomReset" type="button" disabled aria-label="Reset zoom">100%</button>
-      <button id="zoomIn" type="button" disabled aria-label="Zoom in">+</button>
-
-      <a class="toolbar-link download-link" id="downloadLink"
-         href="./Dawit_Birhanu_Mulu_CV.pdf"
-         download="Dawit_Birhanu_Mulu_CV.pdf">Download</a>
+    <div class="actions">
+      <a href="index.html">← Portfolio</a>
+      <a id="downloadLink" href="#" download>Download</a>
     </div>
   </header>
 
+  <div id="documentTitle">Loading document...</div>
+
   <main>
-    <div id="loading" role="status">
-      <div class="spinner"></div>
-      <p>Loading CV…</p>
-    </div>
+    <p id="message" role="status" hidden></p>
 
-    <div id="errorMessage" role="alert" hidden></div>
-
-    <div id="pdfContainer" aria-label="CV document pages" hidden></div>
+    <iframe
+      id="pdfViewer"
+      title="PDF document viewer"
+      src="about:blank">
+    </iframe>
   </main>
 
-  <noscript>
-    <p style="padding:30px;text-align:center">
-      JavaScript is needed to preview the CV here.
-      <a href="./Dawit_Birhanu_Mulu_CV.pdf" style="color:#00eaff">Open the PDF directly</a>.
-    </p>
-  </noscript>
+  <footer>
+    © <span id="year"></span> Dawit Birhanu Mulu
+  </footer>
+
+  <script src="viewer.js" defer></script>
+
 </body>
 </html>
