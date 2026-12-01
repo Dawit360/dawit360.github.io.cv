@@ -492,19 +492,57 @@
     <div class="document-list">
 
       <!-- PROFESSIONAL CV: PDF VIEWER ONLY -->
-      <article class="document-item">
-        <div>
-          <h3>Professional CV</h3>
-          <p>My updated curriculum vitae</p>
-        </div>
-        <div class="document-actions">
-          <a
-            class="btn"
-            href="viewer.html?file=Dawit_Birhanu_Mulu_CV.pdf">
-            View CV
-          </a>
-        </div>
-      </article>
+      
+<section id="cv" class="cv-section">
+  <div class="section-heading">
+    <h2>My Curriculum Vitae</h2>
+    <p>
+      Explore my academic background, professional experience,
+      technical skills and certifications.
+    </p>
+  </div>
+
+  <div class="cv-actions">
+    <!-- Open CV in a new browser tab -->
+    <a
+      href="Dawit_Birhanu_Mulu_CV.pdf"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="cv-btn cv-view-btn">
+      <i class="fas fa-external-link-alt"></i>
+      Open in New Tab
+    </a>
+
+    <!-- Download CV -->
+    <a
+      href="Dawit_Birhanu_Mulu_CV.pdf"
+      download="Dawit_Birhanu_Mulu_CV.pdf"
+      class="cv-btn cv-download-btn">
+      <i class="fas fa-download"></i>
+      Download CV
+    </a>
+  </div>
+
+  <!-- Embedded PDF viewer -->
+  <div class="cv-viewer">
+    <iframe
+      src="Dawit_Birhanu_Mulu_CV.pdf#toolbar=1&navpanes=0&view=FitH"
+      title="Dawit Birhanu Mulu - Curriculum Vitae"
+      loading="lazy">
+    </iframe>
+  </div>
+
+  <p class="cv-fallback">
+    Having trouble viewing the document?
+    <a
+      href="Dawit_Birhanu_Mulu_CV.pdf"
+      target="_blank"
+      rel="noopener noreferrer">
+      Open your CV here
+    </a>.
+  </p>
+</section>
+      
 
       <!-- ACCOUNTING AND FINANCE -->
       <article class="document-item">
