@@ -604,3 +604,121 @@ section {
   }
   }
     
+/* =====================================
+   ENHANCED NEON HOVER EFFECTS
+===================================== */
+
+/* General transition */
+.card,
+.skill-card,
+.document-item,
+.contact-item,
+.btn,
+.hero-image img,
+.skill-tags span {
+  transition:
+    transform .3s ease,
+    box-shadow .3s ease,
+    border-color .3s ease,
+    background .3s ease;
+}
+
+/* Main cards */
+.card:hover {
+  transform: translateY(-8px);
+  border-color: #00eaff;
+  box-shadow:
+    0 0 12px rgba(0,234,255,.55),
+    0 0 28px rgba(0,234,255,.35),
+    0 0 55px rgba(0,234,255,.18),
+    0 15px 35px rgba(0,0,0,.4);
+}
+
+/* Skills */
+.skill-card:hover {
+  transform: translateY(-8px);
+  border-color: #00eaff;
+  box-shadow:
+    0 0 12px rgba(0,234,255,.5),
+    0 0 30px rgba(0,234,255,.3),
+    0 0 50px rgba(0,234,255,.15);
+}
+
+/* Skill labels */
+.skill-tags span:hover {
+  transform: translateY(-3px);
+  color: #ffffff;
+  background: rgba(0,234,255,.18);
+  border-color: #00eaff;
+  box-shadow:
+    0 0 8px rgba(0,234,255,.55),
+    0 0 18px rgba(0,234,255,.3);
+}
+
+/* Certificates */
+.document-item:hover {
+  transform: translateY(-6px);
+  border-color: #00eaff;
+  box-shadow:
+    0 0 12px rgba(0,234,255,.5),
+    0 0 30px rgba(0,234,255,.3),
+    0 0 50px rgba(0,234,255,.15);
+}
+
+/* Contact cards */
+.contact-item:hover {
+  transform: translateY(-6px);
+  border-color: #00eaff;
+  box-shadow:
+    0 0 12px rgba(0,234,255,.5),
+    0 0 30px rgba(0,234,255,.3),
+    0 0 50px rgba(0,234,255,.15);
+}
+
+/* Buttons */
+.btn:hover {
+  transform: translateY(-4px) scale(1.035);
+  box-shadow:
+    0 0 12px rgba(0,234,255,.7),
+    0 0 28px rgba(0,234,255,.45),
+    0 0 45px rgba(0,234,255,.2);
+}
+
+/* Profile picture */
+.hero-image img:hover {
+  transform: scale(1.045);
+  border-color: #00eaff;
+  box-shadow:
+    0 0 12px rgba(0,234,255,.55),
+    0 0 28px rgba(0,234,255,.35),
+    0 0 45px rgba(0,234,255,.18);
+}
+
+/* Navigation */
+.nav-links a:hover,
+.nav-links a.active {
+  color: #00eaff;
+  text-shadow:
+    0 0 8px rgba(0,234,255,.8),
+    0 0 18px rgba(0,234,255,.5);
+}
+
+/* Keyboard accessibility */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid #00eaff;
+  outline-offset: 4px;
+  box-shadow: 0 0 15px rgba(0,234,255,.5);
+}
+
+/* Avoid unnecessary movement on touch devices */
+@media (hover: none) {
+  .card:hover,
+  .skill-card:hover,
+  .document-item:hover,
+  .contact-item:hover,
+  .btn:hover,
+  .hero-image img:hover {
+    transform: none;
+  }
+  }
