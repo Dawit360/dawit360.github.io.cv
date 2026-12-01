@@ -2,20 +2,18 @@
 "use strict";
 
 document.addEventListener("DOMContentLoaded", () => {
-
-  // 1. AUTOMATIC COPYRIGHT YEAR
+  // Automatically update copyright year
   const year = document.getElementById("year");
 
   if (year) {
     year.textContent = new Date().getFullYear();
   }
 
-  // 2. MOBILE NAVIGATION
+  // Mobile navigation
   const menuToggle = document.getElementById("menuToggle");
   const navLinks = document.getElementById("navLinks");
 
   if (menuToggle && navLinks) {
-
     const closeMenu = () => {
       navLinks.classList.remove("open");
       menuToggle.setAttribute("aria-expanded", "false");
@@ -34,12 +32,12 @@ document.addEventListener("DOMContentLoaded", () => {
       );
     });
 
-    // Close menu after selecting a navigation link
-    navLinks.querySelectorAll("a").forEach(link => {
+    // Close menu after selecting a link
+    navLinks.querySelectorAll("a").forEach((link) => {
       link.addEventListener("click", closeMenu);
     });
 
-    // Close menu when tapping outside
+    // Close menu when clicking outside
     document.addEventListener("click", (event) => {
       if (
         !navLinks.contains(event.target) &&
@@ -57,63 +55,30 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // 3. ACTIVE NAVIGATION LINK
+  // Highlight the active navigation section
   const sections = document.querySelectorAll("main section[id]");
   const navigationLinks = document.querySelectorAll(".nav-links a");
 
-  if ("IntersectionObserver" in window && sections.length) {
+  if ("IntersectionObserver" in window && sections.length > 0) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            navigationLinks.forEach((link) => {
+              const isActive =
+                link.getAttribute("href") === `#${entry.target.id}`;
 
-    const observer = new IntersectionObserver((entries) => {
+              link.classList.toggle("active", isActive);
+            });
+          }
+        });
+      },
+      {
+        rootMargin: "-25% 0px -65% 0px",
+        threshold: 0
+      }
+    );
 
-      entries.forEach(entry => {
-
-        if (entry.isIntersecting) {
-
-          navigationLinks.forEach(link => {
-            const isActive =
-              link.getAttribute("href") === `#${entry.target.id}`;
-
-            link.classList.toggle("active", isActive);
-          });
-
-        }
-
-      });
-
-    }, {
-      rootMargin: "-25% 0px -65% 0px",
-      threshold: 0
-    });
-
-    sections.forEach(section => observer.observe(section));
+    sections.forEach((section) => observer.observe(section));
   }
-
-  // 4. INTERNAL PAGE NAVIGATION
-  document.querySelectorAll('a[href^="#"]').forEach(link => {
-
-    link.addEventListener("click", (event) => {
-
-      const targetId = link.getAttribute("href");
-
-      if (!targetId || targetId === "#") return;
-
-      const target = document.querySelector(targetId);
-
-      if (!target) return;
-
-      event.preventDefault();
-
-      const reduceMotion = window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
-      ).matches;
-
-      target.scrollIntoView({
-        behavior: reduceMotion ? "auto" : "smooth",
-        block: "start"
-      });
-
-    });
-
-  });
-
 });
