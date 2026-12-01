@@ -1,557 +1,688 @@
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#080e1b">
-  <meta name="description" content="Dawit Birhanu Mulu — Accounting and Finance, Computer Science, AI, Machine Learning, Data Engineering and Software Development.">
-  <meta name="author" content="Dawit Birhanu Mulu">
-
-  <title>Dawit Birhanu Mulu | Portfolio</title>
-
-  <link rel="icon" href="./pro.png" type="image/png">
-  <link rel="preload" as="image" href="./pro.png" fetchpriority="high">
-  <link rel="stylesheet" href="./style.css">
-  <script src="./main.js" defer></script>
-</head>
-
-<body>
-
-<header class="header">
-  <nav class="navbar container" aria-label="Main navigation">
-    <a href="#home" class="logo">DBM.</a>
-
-    <button class="menu-toggle" id="menuToggle"
-      type="button" aria-label="Open navigation menu"
-      aria-expanded="false" aria-controls="navLinks">
-      ☰
-    </button>
-
-    <ul class="nav-links" id="navLinks">
-      <li><a href="#home">Home</a></li>
-      <li><a href="#about">About</a></li>
-      <li><a href="#education">Education</a></li>
-      <li><a href="#experience">Experience</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#documents">Documents</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-  </nav>
-</header>
-
-<main>
-
-  <!-- HERO -->
-  <section class="hero" id="home">
-    <div class="container hero-content">
-
-      <div class="hero-text">
-        <p class="eyebrow">Accounting • Technology • Innovation</p>
-
-        <h1>Dawit Birhanu <span>Mulu</span></h1>
-
-        <h2>
-          Accounting &amp; Finance |
-          Computer Science |
-          <span class="highlight">AI &amp; Data Engineering</span>
-        </h2>
-
-        <p class="hero-description">
-          I combine financial knowledge with computer science
-          to develop practical technology solutions. My interests
-          include financial analysis, accounting automation,
-          Python development, artificial intelligence and data engineering.
-        </p>
-
-        <div class="hero-actions">
-          <a class="btn" href="./Dawit_Birhanu_Mulu_CV.pdf"
-             target="_blank" rel="noopener noreferrer">
-            View CV
-          </a>
-
-          <a class="btn btn-outline"
-             href="./Dawit_Birhanu_Mulu_CV.pdf"
-             download="Dawit_Birhanu_Mulu_CV.pdf">
-            Download CV
-          </a>
-
-          <a class="btn btn-outline" href="#contact">
-            Contact Me
-          </a>
-        </div>
-      </div>
-
-      <div class="hero-image">
-        <img src="./pro.png"
-             alt="Dawit Birhanu Mulu"
-             width="280" height="280"
-             fetchpriority="high"
-             decoding="async">
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ABOUT -->
-  <section id="about">
-    <div class="container">
-      <div class="section-title">
-        <h2>About <span>Me</span></h2>
-        <p>My background and professional interests</p>
-      </div>
-
-      <div class="about-content">
-        <p>
-          I am an Accounting and Finance graduate from Addis Ababa
-          University and a Computer Science graduate from St. Mary's
-          University. I am interested in applying technology to
-          real-world financial and business challenges.
-        </p>
-
-        <p>
-          My experience includes bookkeeping, bank reconciliation,
-          VAT-related work, financial documentation and accounting
-          support. I also have programming experience and an interest
-          in artificial intelligence, machine learning and data science.
-        </p>
-
-        <p>
-          Through additional AI and Data Engineering training with
-          the Qiyas-AAU program, I have developed practical experience
-          with Python, data preprocessing, machine learning models,
-          model training and evaluation.
-        </p>
-
-        <p>
-          My long-term goal is to build intelligent software solutions
-          that improve financial processes, business operations and
-          access to useful technology.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- EDUCATION -->
-  <section id="education">
-    <div class="container">
-      <div class="section-title">
-        <h2>Education &amp; <span>Training</span></h2>
-        <p>Academic background and professional development</p>
-      </div>
-
-      <div class="card-grid">
-        <article class="card">
-          <span class="date">Completed July 2024</span>
-          <h3>BA in Accounting and Finance</h3>
-          <p>Addis Ababa University<br>College of Business and Economics</p>
-          <p>
-            Academic background in accounting, finance,
-            financial reporting and business management.
-          </p>
-        </article>
-
-        <article class="card">
-          <h3>Computer Science Graduate</h3>
-          <p>St. Mary's University</p>
-          <p>
-            Academic background in programming, algorithms,
-            data structures, software development and computer systems.
-          </p>
-        </article>
-
-        <article class="card">
-          <h3>AI and Data Engineering Training</h3>
-          <p>Qiyas-AAU Training Program</p>
-          <p>
-            Practical training in artificial intelligence,
-            data engineering, Python and machine learning.
-          </p>
-        </article>
-
-        <article class="card">
-          <h3>Additional Professional Training</h3>
-          <p>Advanced Digital Skills and Peachtree Accounting Training</p>
-          <p>
-            Digital skills development and practical accounting
-            software training.
-          </p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- EXPERIENCE -->
-  <section id="experience">
-    <div class="container">
-      <div class="section-title">
-        <h2>Professional <span>Experience</span></h2>
-        <p>Accounting and finance experience</p>
-      </div>
-
-      <div class="card-grid">
-        <article class="card">
-          <span class="date">November 2024 – February 2026</span>
-          <h3>Assistant Accountant Intern</h3>
-          <p>
-            <strong>Haily(e) General Construction Consultancy PLC</strong><br>
-            Addis Ababa, Ethiopia
-          </p>
-          <p>
-            Supported finance department operations, bookkeeping,
-            financial record management, bank reconciliation,
-            VAT reconciliation and VAT declaration.
-          </p>
-        </article>
-
-        <article class="card">
-          <span class="date">2014–2015 E.C.</span>
-          <h3>Junior Accountant / Staff Accountant Intern</h3>
-          <p>
-            <strong>AZ Real-Estate PLC</strong><br>
-            Kazanchis, Addis Ababa
-          </p>
-          <p>
-            Supported accounting activities and VAT declaration
-            using the Ministry of Revenue online platform.
-          </p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- SKILLS -->
-  <section id="skills">
-    <div class="container">
-      <div class="section-title">
-        <h2>Technical &amp; Professional <span>Skills</span></h2>
-        <p>A combination of finance, programming and data skills</p>
-      </div>
-
-      <div class="skills-grid">
-        <article class="skill-card">
-          <h3>Accounting &amp; Finance</h3>
-          <div class="skill-tags">
-            <span>Bookkeeping</span>
-            <span>Bank Reconciliation</span>
-            <span>VAT</span>
-            <span>Tax</span>
-            <span>Payroll</span>
-            <span>Financial Reporting</span>
-            <span>IFRS</span>
-            <span>Auditing</span>
-            <span>Peachtree</span>
-          </div>
-        </article>
-
-        <article class="skill-card">
-          <h3>Programming</h3>
-          <div class="skill-tags">
-            <span>Python</span><span>Java</span><span>C</span>
-            <span>C++</span><span>C#</span><span>PHP</span>
-            <span>SQL</span><span>Bash</span><span>HTML</span>
-            <span>CSS</span><span>JavaScript</span>
-          </div>
-        </article>
-
-        <article class="skill-card">
-          <h3>AI &amp; Data</h3>
-          <div class="skill-tags">
-            <span>Machine Learning</span>
-            <span>Data Science</span>
-            <span>Data Engineering</span>
-            <span>Data Preprocessing</span>
-            <span>Model Training</span>
-            <span>Model Evaluation</span>
-            <span>NLP</span>
-            <span>Computer Vision</span>
-          </div>
-        </article>
-
-        <article class="skill-card">
-          <h3>Tools &amp; Technologies</h3>
-          <div class="skill-tags">
-            <span>Excel</span><span>VBA</span><span>Git</span>
-            <span>GitHub</span><span>VS Code</span>
-            <span>Google Colab</span><span>Streamlit</span>
-            <span>MySQL</span>
-          </div>
-        </article>
-
-        <article class="skill-card">
-          <h3>Financial Technology</h3>
-          <div class="skill-tags">
-            <span>Accounting Automation</span>
-            <span>Financial Analysis</span>
-            <span>Data Reconciliation</span>
-            <span>Spreadsheet Automation</span>
-            <span>Business Data Analysis</span>
-          </div>
-        </article>
-
-        <article class="skill-card">
-          <h3>Professional Skills</h3>
-          <div class="skill-tags">
-            <span>Problem Solving</span>
-            <span>Analytical Thinking</span>
-            <span>Documentation</span>
-            <span>Research</span>
-            <span>Team Collaboration</span>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- PROJECTS -->
-  <section id="projects">
-    <div class="container">
-      <div class="section-title">
-        <h2>My <span>Projects</span></h2>
-        <p>Practical projects and software development work</p>
-      </div>
-
-      <div class="card-grid">
-
-        <article class="card project-card">
-          <h3>Qiyas Crop Yield Prediction</h3>
-          <p>
-            A machine learning project developed as part of the
-            Qiyas-AAU Hackathon 2026. It predicts crop yield using
-            agricultural and environmental data.
-          </p>
-          <p>
-            Includes data preprocessing, model training and
-            prediction for different crops and regions.
-          </p>
-          <div class="project-links">
-            <a class="btn" href="https://nahom-abraham-jr.github.io/Crop_yield_forcast/"
-               target="_blank" rel="noopener noreferrer">Live Demo</a>
-            <a class="btn btn-outline" href="https://github.com/nahom-abraham-jr/Crop_yield_forcast"
-               target="_blank" rel="noopener noreferrer">GitHub</a>
-          </div>
-        </article>
-
-        <article class="card project-card">
-          <h3>Bank Reconciliation Application</h3>
-          <p>
-            A software project focused on supporting bank
-            reconciliation through structured financial data
-            and automated comparison.
-          </p>
-          <div class="project-links">
-            <a class="btn btn-outline" href="https://github.com/Dawit360/reconciliation-app"
-               target="_blank" rel="noopener noreferrer">View GitHub</a>
-          </div>
-        </article>
-
-        <article class="card project-card">
-          <h3>House Price Prediction</h3>
-          <p>
-            A machine learning project that uses housing data
-            to estimate property prices through a predictive model.
-          </p>
-          <div class="project-links">
-            <a class="btn btn-outline" href="https://github.com/Dawit360/House-Price-prediction"
-               target="_blank" rel="noopener noreferrer">View GitHub</a>
-          </div>
-        </article>
-
-        <article class="card project-card">
-          <h3>SMS Spam Classification</h3>
-          <p>
-            A machine learning project that classifies SMS messages
-            as spam or legitimate messages using text classification.
-          </p>
-          <div class="project-links">
-            <a class="btn btn-outline" href="https://github.com/Dawit360/SMS-Spam-Classification"
-               target="_blank" rel="noopener noreferrer">View GitHub</a>
-          </div>
-        </article>
-
-        <article class="card project-card">
-          <h3>Accessible Intelligent Assistant</h3>
-          <p>
-            An Android-based offline AI assistant designed to help
-            people with disabilities perform everyday tasks. It
-            supports accessible digital assistance in Amharic and
-            English, with a focus on low-resource communities.
-          </p>
-          <p>
-            Features include Talk, Camera, Read Text, Navigate,
-            Emergency and Reminders.
-          </p>
-        </article>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- CV AND CERTIFICATES -->
-  <section id="documents" class="documents-section">
-    <div class="container">
-      <div class="section-title">
-        <h2>CV &amp; <span>Certificates</span></h2>
-        <p>Professional documents and academic qualifications</p>
-      </div>
-
-      <div id="cv" class="cv-section">
-        <div class="section-heading">
-          <h2>My Curriculum Vitae</h2>
-          <p>View or download my professional CV.</p>
-        </div>
-
-        <div class="cv-actions">
-          <a href="./Dawit_Birhanu_Mulu_CV.pdf"
-             target="_blank" rel="noopener noreferrer"
-             class="cv-btn cv-view-btn">
-            View CV
-          </a>
-
-          <a href="./Dawit_Birhanu_Mulu_CV.pdf"
-             download="Dawit_Birhanu_Mulu_CV.pdf"
-             class="cv-btn cv-download-btn">
-            Download CV
-          </a>
-        </div>
-      </div>
-
-      <div class="document-list">
-
-        <article class="document-item">
-          <div>
-            <h3>BA Accounting and Finance Certificate</h3>
-            <p>Addis Ababa University</p>
-          </div>
-          <div class="document-actions">
-            <a class="btn" href="./BA_Accounting_and_Finance_Certificate.png"
-               target="_blank" rel="noopener noreferrer">View Certificate</a>
-          </div>
-        </article>
-
-        <article class="document-item">
-          <div>
-            <h3>Computer Science Certificate</h3>
-            <p>St. Mary's University</p>
-          </div>
-          <div class="document-actions">
-            <a class="btn" href="./Computer_Science_Certificate.png"
-               target="_blank" rel="noopener noreferrer">View Certificate</a>
-          </div>
-        </article>
-
-        <article class="document-item">
-          <div>
-            <h3>Advanced Digital Skills Certificate</h3>
-            <p>Digital Skills Training</p>
-          </div>
-          <div class="document-actions">
-            <a class="btn" href="./Advanced_Digital_Skills_Certificate.jpg"
-               target="_blank" rel="noopener noreferrer">View Certificate</a>
-          </div>
-        </article>
-
-        <article class="document-item">
-          <div>
-            <h3>Hackathon Participation Certificate</h3>
-            <p>Qiyas-AAU Hackathon 2026</p>
-          </div>
-          <div class="document-actions">
-            <a class="btn" href="./Hackathon_Participation_Certificate.jpg"
-               target="_blank" rel="noopener noreferrer">View Certificate</a>
-          </div>
-        </article>
-
-        <article class="document-item">
-          <div>
-            <h3>Internship Certificate</h3>
-            <p>Professional Experience</p>
-          </div>
-          <div class="document-actions">
-            <a class="btn" href="./Internship_Certificate.png"
-               target="_blank" rel="noopener noreferrer">View Certificate</a>
-          </div>
-        </article>
-
-        <article class="document-item">
-          <div>
-            <h3>Peachtree Training Certificate</h3>
-            <p>Accounting Software Training</p>
-          </div>
-          <div class="document-actions">
-            <a class="btn" href="./Peachtree_Training_Certificate.png"
-               target="_blank" rel="noopener noreferrer">View Certificate</a>
-          </div>
-        </article>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- CONTACT -->
-  <section id="contact">
-    <div class="container">
-      <div class="section-title">
-        <h2>Contact <span>Me</span></h2>
-        <p>Let's connect and discuss opportunities</p>
-      </div>
-
-      <div class="contact-content">
-        <div class="contact-grid">
-
-          <div class="contact-item">
-            <h3>✉ Email</h3>
-            <a href="mailto:dawitbirahnu7799@gmail.com">
-              dawitbirahnu7799@gmail.com
-            </a>
-          </div>
-
-          <div class="contact-item">
-            <h3>➤ Telegram</h3>
-            <a href="https://t.me/User_somebody"
-               target="_blank" rel="noopener noreferrer">
-              @User_somebody
-            </a>
-          </div>
-
-          <div class="contact-item">
-            <h3>☎ Phone</h3>
-            <p><a href="tel:0922513570">0922513570</a></p>
-            <p><a href="tel:0910501139">0910501139</a></p>
-          </div>
-
-          <div class="contact-item">
-            <h3>in LinkedIn</h3>
-            <a href="https://www.linkedin.com/in/dawit-birhanu-943970335"
-               target="_blank" rel="noopener noreferrer">
-              LinkedIn Profile
-            </a>
-          </div>
-
-          <div class="contact-item">
-            <h3>⌘ GitHub</h3>
-            <a href="https://github.com/Dawit360"
-               target="_blank" rel="noopener noreferrer">
-              github.com/Dawit360
-            </a>
-          </div>
-
-        </div>
-      </div>
-    </div>
-  </section>
-
-</main>
-
-<footer class="footer">
-  <div class="container">
-    <p>
-      © <span id="year">2026</span> Dawit Birhanu Mulu.
-      All rights reserved.
-    </p>
-  </div>
-</footer>
-
-</body>
-</html>
+:root {
+  --bg: #060b18;
+  --bg-soft: #0a1426;
+  --panel: #101e35;
+  --panel-light: #142743;
+  --cyan: #00eaff;
+  --blue: #398bff;
+  --text: #edf8ff;
+  --muted: #a8bad0;
+  --border: rgba(0, 234, 255, 0.18);
+  --glow: 0 0 18px rgba(0, 234, 255, 0.18);
+  --radius: 16px;
+  --container: 1120px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 85px;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.7;
+  color: var(--text);
+  background:
+    radial-gradient(circle at 10% 5%, rgba(0, 234, 255, 0.07), transparent 28%),
+    radial-gradient(circle at 90% 45%, rgba(57, 139, 255, 0.06), transparent 30%),
+    var(--bg);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.container {
+  width: min(var(--container), 90%);
+  margin-inline: auto;
+}
+
+/* HEADER AND NAVIGATION */
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+  background: rgba(6, 11, 24, 0.94);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(14px);
+}
+
+.navbar {
+  min-height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.logo {
+  color: var(--cyan);
+  font-size: 1.65rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-shadow: 0 0 14px rgba(0, 234, 255, 0.35);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  list-style: none;
+}
+
+.nav-links a {
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--cyan);
+}
+
+.menu-toggle {
+  display: none;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 7px 12px;
+  color: var(--cyan);
+  background: var(--panel);
+  font-size: 1.4rem;
+  cursor: pointer;
+}
+
+/* HERO */
+
+.hero {
+  min-height: 590px;
+  display: flex;
+  align-items: center;
+  padding: 85px 0;
+  border-bottom: 1px solid rgba(0, 234, 255, 0.08);
+}
+
+.hero-content {
+  display: grid;
+  grid-template-columns: 1.5fr 0.8fr;
+  align-items: center;
+  gap: 65px;
+}
+
+.eyebrow {
+  margin-bottom: 16px;
+  color: var(--cyan);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  margin-bottom: 15px;
+  font-size: clamp(2.5rem, 6vw, 4.4rem);
+  line-height: 1.12;
+  letter-spacing: -2px;
+}
+
+.hero h1 span,
+.section-title h2 span {
+  color: var(--cyan);
+}
+
+.hero h2 {
+  margin-bottom: 22px;
+  color: #c7d8e9;
+  font-size: clamp(1.05rem, 2.4vw, 1.45rem);
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.highlight {
+  color: var(--cyan);
+}
+
+.hero-description {
+  max-width: 650px;
+  margin-bottom: 30px;
+  color: var(--muted);
+  font-size: 1.03rem;
+}
+
+.hero-actions,
+.project-links,
+.cv-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.btn,
+.cv-btn {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 20px;
+  border: 1px solid var(--cyan);
+  border-radius: 8px;
+  background: var(--cyan);
+  color: #04101c;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-align: center;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.btn:hover,
+.cv-btn:hover {
+  transform: translateY(-2px);
+  background: #70f3ff;
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--cyan);
+}
+
+.btn-outline:hover {
+  background: rgba(0, 234, 255, 0.1);
+}
+
+.hero-image {
+  display: flex;
+  justify-content: center;
+}
+
+.hero-image img {
+  width: 280px;
+  height: 280px;
+  object-fit: cover;
+  border: 3px solid var(--cyan);
+  border-radius: 50%;
+  background: var(--panel);
+  box-shadow: 0 0 25px rgba(0, 234, 255, 0.2);
+}
+
+/* GENERAL SECTIONS */
+
+section {
+  padding: 85px 0;
+  scroll-margin-top: 70px;
+}
+
+section:nth-of-type(even) {
+  background: rgba(10, 20, 38, 0.35);
+}
+
+.section-title {
+  margin-bottom: 42px;
+  text-align: center;
+}
+
+.section-title h2 {
+  margin-bottom: 8px;
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  line-height: 1.25;
+}
+
+.section-title p {
+  color: var(--muted);
+  font-size: 0.98rem;
+}
+
+.section-heading {
+  margin-bottom: 25px;
+  text-align: center;
+}
+
+.section-heading h2 {
+  margin-bottom: 8px;
+  font-size: 1.7rem;
+}
+
+.section-heading p {
+  color: var(--muted);
+}
+
+/* ABOUT */
+
+.about-content {
+  max-width: 900px;
+  margin-inline: auto;
+  padding: 32px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: rgba(16, 30, 53, 0.72);
+}
+
+.about-content p {
+  margin-bottom: 18px;
+  color: var(--muted);
+}
+
+.about-content p:last-child {
+  margin-bottom: 0;
+}
+
+/* EDUCATION AND EXPERIENCE CARDS */
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.card {
+  min-width: 0;
+  padding: 27px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: linear-gradient(145deg, var(--panel), #0b172b);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(0, 234, 255, 0.55);
+}
+
+.card h3 {
+  margin-bottom: 12px;
+  color: var(--cyan);
+  font-size: 1.18rem;
+  line-height: 1.4;
+}
+
+.card p {
+  margin-bottom: 12px;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.card p:last-child {
+  margin-bottom: 0;
+}
+
+.date {
+  display: inline-block;
+  margin-bottom: 12px;
+  color: var(--cyan);
+  font-size: 0.83rem;
+  font-weight: 700;
+}
+
+/* SKILLS */
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.skill-card {
+  padding: 25px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+
+.skill-card h3 {
+  margin-bottom: 18px;
+  color: var(--cyan);
+  font-size: 1.1rem;
+}
+
+.skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.skill-tags span {
+  display: inline-block;
+  padding: 7px 12px;
+  border: 1px solid rgba(0, 234, 255, 0.17);
+  border-radius: 7px;
+  background: rgba(0, 234, 255, 0.055);
+  color: #d8edfa;
+  font-size: 0.83rem;
+}
+
+/* PROJECTS */
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.project-card .project-links {
+  margin-top: auto;
+  padding-top: 18px;
+}
+
+/* DOCUMENTS AND CV */
+
+.documents-section {
+  background: rgba(10, 20, 38, 0.35);
+}
+
+.cv-section {
+  margin-bottom: 35px;
+  padding: 32px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: linear-gradient(145deg, #10213a, #0a172b);
+  text-align: center;
+}
+
+.cv-actions {
+  justify-content: center;
+}
+
+.cv-btn {
+  min-width: 135px;
+}
+
+.cv-download-btn {
+  border-color: var(--blue);
+  background: var(--blue);
+  color: white;
+}
+
+.cv-download-btn:hover {
+  background: #69a6ff;
+}
+
+.document-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.document-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--panel);
+}
+
+.document-item h3 {
+  margin-bottom: 5px;
+  color: var(--text);
+  font-size: 0.98rem;
+}
+
+.document-item p {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.document-actions {
+  flex-shrink: 0;
+}
+
+.document-actions .btn {
+  padding: 9px 13px;
+  font-size: 0.82rem;
+}
+
+/* CONTACT */
+
+.contact-content {
+  max-width: 900px;
+  margin-inline: auto;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.contact-item {
+  min-width: 0;
+  padding: 23px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--panel);
+}
+
+.contact-item h3 {
+  margin-bottom: 8px;
+  color: var(--cyan);
+  font-size: 1.05rem;
+}
+
+.contact-item p {
+  margin-bottom: 4px;
+}
+
+.contact-item a {
+  overflow-wrap: anywhere;
+  color: var(--muted);
+  transition: color 0.2s ease;
+}
+
+.contact-item a:hover {
+  color: var(--cyan);
+}
+
+/* FOOTER */
+
+.footer {
+  padding: 24px 0;
+  border-top: 1px solid var(--border);
+  background: #040916;
+  text-align: center;
+}
+
+.footer p {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+  .nav-links {
+    gap: 13px;
+  }
+
+  .nav-links a {
+    font-size: 0.82rem;
+  }
+
+  .hero-content {
+    gap: 35px;
+  }
+
+  .hero-image img {
+    width: 230px;
+    height: 230px;
+  }
+}
+
+/* MOBILE NAVIGATION */
+
+@media (max-width: 760px) {
+  .navbar {
+    position: relative;
+    min-height: 65px;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-links {
+    position: absolute;
+    top: 65px;
+    left: 0;
+    right: 0;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 10px 18px 16px;
+    border: 1px solid var(--border);
+    border-radius: 0 0 12px 12px;
+    background: #081326;
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.3);
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .nav-links li a {
+    display: block;
+    padding: 11px 5px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.055);
+    font-size: 0.95rem;
+  }
+
+  .nav-links li:last-child a {
+    border-bottom: 0;
+  }
+
+  .hero {
+    min-height: auto;
+    padding: 65px 0;
+  }
+
+  .hero-content {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 35px;
+  }
+
+  .hero-image {
+    grid-row: 1;
+  }
+
+  .hero-image img {
+    width: 190px;
+    height: 190px;
+  }
+
+  .hero-description {
+    margin-inline: auto;
+  }
+
+  .hero-actions {
+    justify-content: center;
+  }
+
+  section {
+    padding: 65px 0;
+  }
+
+  .card-grid,
+  .skills-grid,
+  .document-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* SMALL PHONES */
+
+@media (max-width: 480px) {
+  .container {
+    width: 92%;
+  }
+
+  .hero h1 {
+    font-size: 2.35rem;
+    letter-spacing: -1px;
+  }
+
+  .hero h2 {
+    font-size: 1rem;
+  }
+
+  .hero-description {
+    font-size: 0.94rem;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+  }
+
+  .about-content,
+  .card,
+  .skill-card,
+  .cv-section {
+    padding: 22px;
+  }
+
+  .document-item {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .document-actions,
+  .document-actions .btn {
+    width: 100%;
+  }
+
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cv-actions {
+    flex-direction: column;
+  }
+
+  .cv-actions .cv-btn {
+    width: 100%;
+  }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+    animation: none !important;
+  }
+                    }
+  
