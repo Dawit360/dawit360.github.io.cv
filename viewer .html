@@ -1,117 +1,159 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#080e1b">
-  <meta name="description" content="View Dawit Birhanu Mulu's Curriculum Vitae.">
-
-  <title>My CV | Dawit Birhanu Mulu</title>
-
+  <meta name="description" content="Curriculum Vitae of Dawit Birhanu Mulu — Computer Science, Accounting and Finance.">
+  <title>Curriculum Vitae | Dawit Birhanu Mulu</title>
   <link rel="icon" type="image/png" href="pro.png">
   <link rel="stylesheet" href="viewer.css">
-
-  <!-- PDF.js library -->
-  <script
-    src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"
-    defer>
-  </script>
-
   <script src="viewer.js" defer></script>
 </head>
-
 <body class="viewer-body">
-
   <header class="viewer-header">
-    <a href="index.html" class="viewer-brand">
-      <span>DBM</span><b>.</b>
-    </a>
-
-    <a href="index.html" class="back-link">
-      ← Back to Portfolio
-    </a>
+    <a href="index.html" class="viewer-brand">DBM<span>.</span></a>
+    <a href="index.html" class="back-link">← Back to Portfolio</a>
   </header>
 
-  <main class="viewer-main">
-
-    <section class="viewer-title">
-      <div>
-        <span class="viewer-eyebrow">PROFESSIONAL PROFILE</span>
-        <h1>Curriculum Vitae</h1>
-        <p>Dawit Birhanu Mulu</p>
-      </div>
-
-      <a
-        href="Dawit_Birhanu_Mulu_CV.pdf"
-        class="download-button"
-        download>
-        Download PDF
-      </a>
-    </section>
-
-    <section class="pdf-toolbar" aria-label="PDF controls">
-
-      <div class="toolbar-group page-controls">
-        <button id="prevPage" type="button" disabled aria-label="Previous page">
-          &#8592;
-        </button>
-
-        <label class="page-counter">
-          <input
-            id="pageNumber"
-            type="number"
-            min="1"
-            value="1"
-            aria-label="Current page">
-          <span>/</span>
-          <span id="pageCount">--</span>
-        </label>
-
-        <button id="nextPage" type="button" disabled aria-label="Next page">
-          &#8594;
-        </button>
-      </div>
-
-      <div class="toolbar-group zoom-controls">
-        <button id="zoomOut" type="button" aria-label="Zoom out">
-          −
-        </button>
-
-        <span id="zoomLevel">100%</span>
-
-        <button id="zoomIn" type="button" aria-label="Zoom in">
-          +
-        </button>
-
-        <button id="fitWidth" type="button">
-          Fit width
-        </button>
-      </div>
-
-    </section>
-
-    <div class="pdf-status" id="pdfStatus" role="status" aria-live="polite">
-      <div class="status-spinner"></div>
-      <p>Loading your CV...</p>
+  <main class="cv-main">
+    <div class="cv-actions">
+      <a class="action-button secondary" href="index.html">← Portfolio</a>
+      <button class="action-button" id="printCV" type="button">Print / Save as PDF</button>
+      <a class="action-button secondary" href="Dawit_Birhanu_Mulu_CV.pdf" target="_blank" rel="noopener noreferrer">Original PDF</a>
     </div>
 
-    <section class="pdf-stage" id="pdfStage">
-      <canvas id="pdfCanvas" aria-label="CV PDF page"></canvas>
-    </section>
+    <article class="cv-document">
+      <header class="cv-heading">
+        <p class="cv-kicker">CURRICULUM VITAE</p>
+        <h1>Dawit Birhanu Mulu</h1>
+        <p class="cv-subtitle">Computer Science · Accounting &amp; Finance</p>
+        <div class="cv-contact">
+          <a href="mailto:dawitbirhanu7799@gmail.com">dawitbirhanu7799@gmail.com</a>
+          <span>Addis Ababa, Ethiopia</span>
+          <a href="tel:+251922513570">0922513570</a>
+          <a href="tel:+251930289797">0930289797</a>
+          <a href="https://github.com/Dawit360" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://www.linkedin.com/in/dawit-birhanu-943970335" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="https://t.me/User_somebody" target="_blank" rel="noopener noreferrer">Telegram</a>
+        </div>
+      </header>
 
-    <div class="viewer-bottom">
-      <p id="documentStatus">Preparing document...</p>
-      <a href="Dawit_Birhanu_Mulu_CV.pdf" target="_blank" rel="noopener noreferrer">
-        Open original PDF
-      </a>
-    </div>
+      <section class="cv-section">
+        <h2>Professional Summary</h2>
+        <p>
+          A versatile professional with an interdisciplinary academic background in
+          Computer Science and Accounting and Finance. This combination connects
+          software engineering principles with financial management and analysis.
+          Academic foundations include software engineering, database systems and
+          internet programming, complemented by knowledge of financial modeling,
+          accounting and IFRS frameworks. Interested in FinTech, financial systems
+          analysis, software development and business intelligence.
+        </p>
+      </section>
 
+      <section class="cv-section">
+        <h2>Education</h2>
+        <div class="cv-entry">
+          <div class="cv-entry-heading">
+            <h3>Bachelor of Arts in Accounting and Finance</h3>
+            <span>July 04, 2024</span>
+          </div>
+          <p class="cv-institution">Addis Ababa University · College of Business and Economics</p>
+          <ul>
+            <li>Cumulative GPA: 2.89</li>
+            <li>Major GPA: 3.07</li>
+            <li>National Exit Exam Score: 61.00%</li>
+            <li>Core coursework: Financial Modeling, Investment Analysis and Portfolio Management, Econometrics for Finance, Advanced Financial Accounting, Cost and Management Accounting, Public Finance and Taxation.</li>
+          </ul>
+        </div>
+
+        <div class="cv-entry">
+          <div class="cv-entry-heading">
+            <h3>Bachelor of Science in Computer Science</h3>
+            <span>July 21, 2022</span>
+          </div>
+          <p class="cv-institution">St. Mary's University · Faculty of Informatics</p>
+          <ul>
+            <li>Cumulative GPA: 2.37</li>
+            <li>Major GPA: 2.44</li>
+            <li>Core coursework: Object-Oriented Programming, Fundamentals of Software Engineering, Database Systems, Web and Internet Programming, Data Structures and Algorithms, Network and System Administration.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="cv-section">
+        <h2>Certifications &amp; Specialized Training</h2>
+        <div class="cv-entry">
+          <div class="cv-entry-heading">
+            <h3>Peachtree Software-Based IFRS Training</h3>
+            <span>July 2024</span>
+          </div>
+          <p class="cv-institution">Addis Ababa University · Department of Accounting and Finance</p>
+          <p>Training covering computerized accounting implementations aligned with International Financial Reporting Standards (IFRS).</p>
+        </div>
+        <div class="cv-entry">
+          <h3>AI and Data Engineering Training</h3>
+          <p class="cv-institution">Qiyas-AAU Training Program</p>
+          <p>Additional training in artificial intelligence and data engineering.</p>
+        </div>
+      </section>
+
+      <section class="cv-section">
+        <h2>Technical &amp; Core Competencies</h2>
+        <div class="competency-grid">
+          <div>
+            <h3>Software Engineering &amp; Data</h3>
+            <p>Database Design (SQL), Object-Oriented Programming, Data Structures, Internet Programming and Software Project Management.</p>
+          </div>
+          <div>
+            <h3>Financial Analytics</h3>
+            <p>Financial Modeling, Peachtree Accounting, IFRS Compliance, Portfolio Analysis, Cost Management and Public Finance.</p>
+          </div>
+          <div>
+            <h3>Development &amp; AI</h3>
+            <p>Python, Java, C/C++, machine learning, data science and software development.</p>
+          </div>
+          <div>
+            <h3>Tools</h3>
+            <p>Microsoft Excel, VBA, Git, GitHub, Google Colab, VS Code and Streamlit.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="cv-section">
+        <h2>Selected Projects</h2>
+        <div class="cv-entry">
+          <h3>Qiyas Crop Yield Prediction</h3>
+          <p>Machine learning application for estimating crop yield from agricultural and environmental data.</p>
+          <p><a href="https://nahom-abraham-jr.github.io/Crop_yield_forcast/" target="_blank" rel="noopener noreferrer">Live application</a> · <a href="https://github.com/nahom-abraham-jr/Crop_yield_forcast" target="_blank" rel="noopener noreferrer">GitHub repository</a></p>
+        </div>
+        <div class="cv-entry">
+          <h3>Bank Reconciliation App</h3>
+          <p>Accounting technology project focused on supporting reconciliation workflows.</p>
+          <p><a href="https://github.com/Dawit360/reconciliation-app" target="_blank" rel="noopener noreferrer">GitHub repository</a></p>
+        </div>
+        <div class="cv-entry">
+          <h3>House Price Prediction</h3>
+          <p>Machine learning project for estimating property prices.</p>
+          <p><a href="https://github.com/Dawit360/House-Price-prediction" target="_blank" rel="noopener noreferrer">GitHub repository</a></p>
+        </div>
+        <div class="cv-entry">
+          <h3>SMS Spam Classification</h3>
+          <p>Machine learning text classification project for identifying spam messages.</p>
+          <p><a href="https://github.com/Dawit360/SMS-Spam-Classification" target="_blank" rel="noopener noreferrer">GitHub repository</a></p>
+        </div>
+      </section>
+
+      <footer class="cv-footer">
+        <span>Dawit Birhanu Mulu</span>
+        <span>Updated online CV</span>
+      </footer>
+    </article>
   </main>
 
   <footer class="viewer-footer">
-    © <span id="viewerYear">2026</span> Dawit Birhanu Mulu
+    © <span id="viewerYear"></span> Dawit Birhanu Mulu
   </footer>
-
 </body>
-</html>
+            </html>
