@@ -5,11 +5,14 @@ document.addEventListener("DOMContentLoaded", () => {
   const navMenu = document.getElementById("navMenu");
   const year = document.getElementById("currentYear");
 
-  if (year) year.textContent = new Date().getFullYear();
+  if (year) {
+    year.textContent = new Date().getFullYear();
+  }
 
   // Mobile navigation
   function closeMenu() {
     if (!menuButton || !navMenu) return;
+
     navMenu.classList.remove("active");
     menuButton.classList.remove("active");
     menuButton.setAttribute("aria-expanded", "false");
@@ -19,6 +22,7 @@ document.addEventListener("DOMContentLoaded", () => {
   if (menuButton && navMenu) {
     menuButton.addEventListener("click", () => {
       const isOpen = navMenu.classList.toggle("active");
+
       menuButton.classList.toggle("active", isOpen);
       menuButton.setAttribute("aria-expanded", String(isOpen));
       menuButton.setAttribute(
@@ -32,7 +36,8 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     document.addEventListener("click", event => {
-      if (!navMenu.contains(event.target) && !menuButton.contains(event.target)) {
+      if (!navMenu.contains(event.target) &&
+          !menuButton.contains(event.target)) {
         closeMenu();
       }
     });
@@ -46,8 +51,9 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Highlight the section currently being viewed.
+  // Active section navigation
   const navLinks = [...document.querySelectorAll(".nav-link[href^='#']")];
+
   const sections = navLinks
     .map(link => document.querySelector(link.getAttribute("href")))
     .filter(Boolean);
@@ -56,6 +62,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (!entry.isIntersecting) return;
+
         navLinks.forEach(link => {
           link.classList.toggle(
             "active",
@@ -63,12 +70,14 @@ document.addEventListener("DOMContentLoaded", () => {
           );
         });
       });
-    }, { rootMargin: "-25% 0px -65% 0px" });
+    }, {
+      rootMargin: "-25% 0px -65% 0px"
+    });
 
     sections.forEach(section => observer.observe(section));
   }
 
-  // Certificate preview: load the selected file only after a click.
+  // Certificate preview
   const modal = document.getElementById("certificateModal");
   const modalTitle = document.getElementById("certificateTitle");
   const certificateImage = document.getElementById("certificateImage");
@@ -76,14 +85,16 @@ document.addEventListener("DOMContentLoaded", () => {
   const closeButton = document.getElementById("closeCertificate");
   const viewButtons = document.querySelectorAll("[data-certificate]");
 
-  if (modal && modalTitle && certificateImage && openCertificate && closeButton) {
+  if (modal && modalTitle && certificateImage &&
+      openCertificate && closeButton) {
+
     let previousFocus = null;
 
     function closeCertificatePreview() {
       modal.hidden = true;
       document.body.classList.remove("modal-open");
 
-      // Release the image from memory and prevent background downloads.
+      // Release the image after closing.
       certificateImage.removeAttribute("src");
       openCertificate.removeAttribute("href");
 
@@ -96,10 +107,13 @@ document.addEventListener("DOMContentLoaded", () => {
         if (!filename) return;
 
         previousFocus = button;
-        modalTitle.textContent = button.dataset.title || "Certificate Preview";
 
-        // Assigning src here starts the image request only after the click.
+        modalTitle.textContent =
+          button.dataset.title || "Certificate Preview";
+
         certificateImage.alt = modalTitle.textContent;
+
+        // The image request starts only after the user clicks.
         certificateImage.src = filename;
         openCertificate.href = filename;
 
@@ -112,7 +126,9 @@ document.addEventListener("DOMContentLoaded", () => {
     closeButton.addEventListener("click", closeCertificatePreview);
 
     modal.addEventListener("click", event => {
-      if (event.target === modal) closeCertificatePreview();
+      if (event.target === modal) {
+        closeCertificatePreview();
+      }
     });
 
     document.addEventListener("keydown", event => {
@@ -122,12 +138,14 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     certificateImage.addEventListener("error", () => {
-      certificateImage.alt = "The certificate image could not be loaded. Check the filename in your GitHub repository.";
+      certificateImage.alt =
+        "Certificate image could not be loaded. Check the file in the repository.";
     });
   }
 
-  // Secure external links.
+  // Secure external links
   document.querySelectorAll('a[target="_blank"]').forEach(link => {
     link.rel = "noopener noreferrer";
   });
 });
+      
