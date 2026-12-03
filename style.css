@@ -1073,3 +1073,9 @@ button {
     transition-duration: 0.01ms !important;
   }
 }
+/* Page loader exit state */
+.page-loader.loader-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
