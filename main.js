@@ -1,255 +1,133 @@
-
-/* =========================================================
-   DAWIT BIRHANU MULU — PORTFOLIO MAIN JAVASCRIPT
-   Reliable loader | Navigation | Mobile interactions
-   ========================================================= */
-
 "use strict";
 
-(function () {
-  function initializePortfolio() {
-    const pageLoader = document.getElementById("pageLoader");
-    const menuToggle = document.getElementById("menuToggle");
-    const navMenu = document.getElementById("navMenu");
-    const currentYear = document.getElementById("currentYear");
+document.addEventListener("DOMContentLoaded", () => {
+  const menuButton = document.getElementById("menuToggle");
+  const navMenu = document.getElementById("navMenu");
+  const year = document.getElementById("currentYear");
 
-    const navLinks = Array.from(
-      document.querySelectorAll(".nav-link")
-    );
+  if (year) year.textContent = new Date().getFullYear();
 
-    const sections = Array.from(
-      document.querySelectorAll("main section[id]")
-    );
+  // Mobile navigation
+  function closeMenu() {
+    if (!menuButton || !navMenu) return;
+    navMenu.classList.remove("active");
+    menuButton.classList.remove("active");
+    menuButton.setAttribute("aria-expanded", "false");
+    menuButton.setAttribute("aria-label", "Open navigation menu");
+  }
 
-    /* -------------------------------------------------------
-       1. PAGE LOADER
-       ------------------------------------------------------- */
-
-    let loaderHidden = false;
-
-    function hidePageLoader() {
-      if (loaderHidden) return;
-      loaderHidden = true;
-
-      if (!pageLoader) return;
-
-      pageLoader.classList.add("loader-hidden");
-
-      window.setTimeout(function () {
-        if (pageLoader.parentNode) {
-          pageLoader.remove();
-        }
-      }, 350);
-    }
-
-    // The page is already parsed because this script is deferred.
-    // Hide the loader quickly; do not wait for images or fonts.
-    window.setTimeout(hidePageLoader, 250);
-
-    // Independent backup in case anything goes wrong.
-    window.setTimeout(hidePageLoader, 1500);
-
-    /* -------------------------------------------------------
-       2. FOOTER YEAR
-       ------------------------------------------------------- */
-
-    if (currentYear) {
-      currentYear.textContent = String(new Date().getFullYear());
-    }
-
-    /* -------------------------------------------------------
-       3. MOBILE NAVIGATION
-       ------------------------------------------------------- */
-
-    function openMenu() {
-      if (!menuToggle || !navMenu) return;
-
-      navMenu.classList.add("active");
-      menuToggle.classList.add("active");
-      document.body.classList.add("menu-open");
-
-      menuToggle.setAttribute("aria-expanded", "true");
-      menuToggle.setAttribute("aria-label", "Close navigation menu");
-    }
-
-    function closeMenu() {
-      if (!menuToggle || !navMenu) return;
-
-      navMenu.classList.remove("active");
-      menuToggle.classList.remove("active");
-      document.body.classList.remove("menu-open");
-
-      menuToggle.setAttribute("aria-expanded", "false");
-      menuToggle.setAttribute("aria-label", "Open navigation menu");
-    }
-
-    if (menuToggle && navMenu) {
-      menuToggle.addEventListener("click", function (event) {
-        event.stopPropagation();
-
-        if (navMenu.classList.contains("active")) {
-          closeMenu();
-        } else {
-          openMenu();
-        }
-      });
-
-      navLinks.forEach(function (link) {
-        link.addEventListener("click", closeMenu);
-      });
-
-      document.addEventListener("click", function (event) {
-        const insideMenu = navMenu.contains(event.target);
-        const insideToggle = menuToggle.contains(event.target);
-
-        if (!insideMenu && !insideToggle) {
-          closeMenu();
-        }
-      });
-
-      document.addEventListener("keydown", function (event) {
-        if (event.key === "Escape") {
-          closeMenu();
-        }
-      });
-
-      window.addEventListener("resize", function () {
-        if (window.innerWidth > 820) {
-          closeMenu();
-        }
-      });
-    }
-
-    /* -------------------------------------------------------
-       4. ACTIVE NAVIGATION
-       ------------------------------------------------------- */
-
-    let scrollFramePending = false;
-
-    function updateActiveNavigation() {
-      if (!sections.length || !navLinks.length) return;
-
-      const marker = 150;
-      let activeId = sections[0].id;
-
-      for (let i = 0; i < sections.length; i++) {
-        const rect = sections[i].getBoundingClientRect();
-
-        if (rect.top <= marker) {
-          activeId = sections[i].id;
-        } else {
-          break;
-        }
-      }
-
-      // At the very top, highlight Home.
-      if (window.scrollY < 80) {
-        activeId = "home";
-      }
-
-      // At the very bottom, highlight the last section.
-      const nearBottom =
-        window.innerHeight + window.scrollY >=
-        document.documentElement.scrollHeight - 5;
-
-      if (nearBottom && sections.length) {
-        activeId = sections[sections.length - 1].id;
-      }
-
-      navLinks.forEach(function (link) {
-        const isActive = link.getAttribute("href") === "#" + activeId;
-        link.classList.toggle("active", isActive);
-      });
-    }
-
-    function scheduleNavigationUpdate() {
-      if (scrollFramePending) return;
-
-      scrollFramePending = true;
-
-      window.requestAnimationFrame(function () {
-        updateActiveNavigation();
-        scrollFramePending = false;
-      });
-    }
-
-    window.addEventListener("scroll", scheduleNavigationUpdate, {
-      passive: true
+  if (menuButton && navMenu) {
+    menuButton.addEventListener("click", () => {
+      const isOpen = navMenu.classList.toggle("active");
+      menuButton.classList.toggle("active", isOpen);
+      menuButton.setAttribute("aria-expanded", String(isOpen));
+      menuButton.setAttribute(
+        "aria-label",
+        isOpen ? "Close navigation menu" : "Open navigation menu"
+      );
     });
 
-    window.addEventListener("resize", scheduleNavigationUpdate, {
-      passive: true
+    navMenu.querySelectorAll('a[href^="#"]').forEach(link => {
+      link.addEventListener("click", closeMenu);
     });
 
-    updateActiveNavigation();
+    document.addEventListener("click", event => {
+      if (!navMenu.contains(event.target) && !menuButton.contains(event.target)) {
+        closeMenu();
+      }
+    });
 
-    /* -------------------------------------------------------
-       5. INTERNAL LINKS
-       ------------------------------------------------------- */
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") closeMenu();
+    });
 
-    document.querySelectorAll('a[href^="#"]').forEach(function (link) {
-      link.addEventListener("click", function (event) {
-        const targetId = link.getAttribute("href");
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 760) closeMenu();
+    });
+  }
 
-        if (!targetId || targetId === "#") return;
+  // Highlight the section currently being viewed.
+  const navLinks = [...document.querySelectorAll(".nav-link[href^='#']")];
+  const sections = navLinks
+    .map(link => document.querySelector(link.getAttribute("href")))
+    .filter(Boolean);
 
-        const target = document.getElementById(targetId.slice(1));
-
-        if (!target) return;
-
-        event.preventDefault();
-
-        const reduceMotion = window.matchMedia(
-          "(prefers-reduced-motion: reduce)"
-        ).matches;
-
-        target.scrollIntoView({
-          behavior: reduceMotion ? "auto" : "smooth",
-          block: "start"
+  if ("IntersectionObserver" in window && sections.length) {
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        navLinks.forEach(link => {
+          link.classList.toggle(
+            "active",
+            link.getAttribute("href") === "#" + entry.target.id
+          );
         });
+      });
+    }, { rootMargin: "-25% 0px -65% 0px" });
 
-        // Update the URL without causing a second scroll.
-        if (history.replaceState) {
-          history.replaceState(null, "", targetId);
-        }
+    sections.forEach(section => observer.observe(section));
+  }
 
-        if (navMenu && navMenu.classList.contains("active")) {
-          closeMenu();
-        }
+  // Certificate preview: load the selected file only after a click.
+  const modal = document.getElementById("certificateModal");
+  const modalTitle = document.getElementById("certificateTitle");
+  const certificateImage = document.getElementById("certificateImage");
+  const openCertificate = document.getElementById("openCertificate");
+  const closeButton = document.getElementById("closeCertificate");
+  const viewButtons = document.querySelectorAll("[data-certificate]");
+
+  if (modal && modalTitle && certificateImage && openCertificate && closeButton) {
+    let previousFocus = null;
+
+    function closeCertificatePreview() {
+      modal.hidden = true;
+      document.body.classList.remove("modal-open");
+
+      // Release the image from memory and prevent background downloads.
+      certificateImage.removeAttribute("src");
+      openCertificate.removeAttribute("href");
+
+      if (previousFocus) previousFocus.focus();
+    }
+
+    viewButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        const filename = button.dataset.certificate;
+        if (!filename) return;
+
+        previousFocus = button;
+        modalTitle.textContent = button.dataset.title || "Certificate Preview";
+
+        // Assigning src here starts the image request only after the click.
+        certificateImage.alt = modalTitle.textContent;
+        certificateImage.src = filename;
+        openCertificate.href = filename;
+
+        modal.hidden = false;
+        document.body.classList.add("modal-open");
+        closeButton.focus();
       });
     });
 
-    /* -------------------------------------------------------
-       6. IMAGE FALLBACK
-       ------------------------------------------------------- */
+    closeButton.addEventListener("click", closeCertificatePreview);
 
-    document.querySelectorAll("img").forEach(function (image) {
-      image.addEventListener("error", function () {
-        image.classList.add("image-unavailable");
-      }, { once: true });
+    modal.addEventListener("click", event => {
+      if (event.target === modal) closeCertificatePreview();
     });
 
-    /* -------------------------------------------------------
-       7. EXTERNAL LINK SECURITY
-       ------------------------------------------------------- */
-
-    document.querySelectorAll('a[target="_blank"]').forEach(function (link) {
-      link.setAttribute("rel", "noopener noreferrer");
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && !modal.hidden) {
+        closeCertificatePreview();
+      }
     });
 
-    /* -------------------------------------------------------
-       8. READY
-       ------------------------------------------------------- */
-
-    document.documentElement.classList.add("js-enabled");
+    certificateImage.addEventListener("error", () => {
+      certificateImage.alt = "The certificate image could not be loaded. Check the filename in your GitHub repository.";
+    });
   }
 
-  // Safe whether this script is deferred or loaded normally.
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", initializePortfolio, {
-      once: true
-    });
-  } else {
-    initializePortfolio();
-  }
-})();
+  // Secure external links.
+  document.querySelectorAll('a[target="_blank"]').forEach(link => {
+    link.rel = "noopener noreferrer";
+  });
+});
