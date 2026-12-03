@@ -503,116 +503,100 @@
     </section>
 
     <!-- CERTIFICATES -->
-    <section class="section certificates-section" id="certificates">
-      <div class="container">
+<!-- CERTIFICATES SECTION -->
+<section class="section" id="certificates">
+  <div class="section-heading">
+    <p class="section-subtitle">MY QUALIFICATIONS</p>
+    <h2>Certificates & Achievements</h2>
+    <p>Explore my academic qualifications, professional training, and achievements.</p>
+  </div>
 
-        <div class="section-heading">
-          <span class="eyebrow">DOCUMENTATION</span>
-          <h2>Certificates & <span>Achievements</span></h2>
-          <p>Academic, professional and training documents.</p>
-        </div>
+  <div class="certificate-grid">
 
-        <div class="certificates-grid">
+    <article class="certificate-card">
+      <h3>BA Accounting and Finance</h3>
+      <p>Addis Ababa University</p>
+      <button class="certificate-button"
+              type="button"
+              data-certificate="BA_Accounting_and_Finance_Certificate.png">
+        View Certificate
+      </button>
+    </article>
 
-          <article class="certificate-card">
-            <img src="BA_Accounting_and_Finance_Certificate.png"
-                 alt="BA Accounting and Finance certificate"
-                 loading="lazy">
-            <div class="certificate-info">
-              <h3>Accounting and Finance</h3>
-              <p>Addis Ababa University</p>
-            </div>
-          </article>
+    <article class="certificate-card">
+      <h3>Computer Science</h3>
+      <p>St. Mary's University</p>
+      <button class="certificate-button"
+              type="button"
+              data-certificate="Computer_Science_Certificate.png">
+        View Certificate
+      </button>
+    </article>
 
-          <article class="certificate-card">
-            <img src="Computer_Science_Certificate.png"
-                 alt="Computer Science certificate"
-                 loading="lazy">
-            <div class="certificate-info">
-              <h3>Computer Science</h3>
-              <p>St. Mary's University</p>
-            </div>
-          </article>
+    <article class="certificate-card">
+      <h3>Advanced Digital Skills</h3>
+      <p>Professional Training</p>
+      <button class="certificate-button"
+              type="button"
+              data-certificate="Advanced_Digital_Skills_Certificate.jpg">
+        View Certificate
+      </button>
+    </article>
 
-          <article class="certificate-card">
-            <img src="Advanced_Digital_Skills_Certificate.jpg"
-                 alt="Advanced Digital Skills certificate"
-                 loading="lazy">
-            <div class="certificate-info">
-              <h3>Advanced Digital Skills</h3>
-              <p>Professional training</p>
-            </div>
-          </article>
+    <article class="certificate-card">
+      <h3>Hackathon Participation</h3>
+      <p>Qiyas-AAU Hackathon 2026</p>
+      <button class="certificate-button"
+              type="button"
+              data-certificate="Hackathon_Participation_Certificate.jpg">
+        View Certificate
+      </button>
+    </article>
 
-          <article class="certificate-card">
-            <img src="Hackathon_Participation_Certificate.jpg"
-                 alt="Hackathon participation certificate"
-                 loading="lazy">
-            <div class="certificate-info">
-              <h3>Hackathon Participation</h3>
-              <p>Qiyas-AAU Hackathon 2026</p>
-            </div>
-          </article>
+    <article class="certificate-card">
+      <h3>Internship Certificate</h3>
+      <p>Professional Experience</p>
+      <button class="certificate-button"
+              type="button"
+              data-certificate="Internship_Certificate.png">
+        View Certificate
+      </button>
+    </article>
 
-          <article class="certificate-card">
-            <img src="Internship_Certificate.png"
-                 alt="Internship certificate"
-                 loading="lazy">
-            <div class="certificate-info">
-              <h3>Internship Certificate</h3>
-              <p>Professional experience</p>
-            </div>
-          </article>
+    <article class="certificate-card">
+      <h3>Peachtree Training</h3>
+      <p>Accounting Software Training</p>
+      <button class="certificate-button"
+              type="button"
+              data-certificate="Peachtree_Training_Certificate.png">
+        View Certificate
+      </button>
+    </article>
 
-          <article class="certificate-card">
-            <img src="Peachtree_Training_Certificate.png"
-                 alt="Peachtree training certificate"
-                 loading="lazy">
-            <div class="certificate-info">
-              <h3>Peachtree Training</h3>
-              <p>Accounting software training</p>
-            </div>
-          </article>
+  </div>
 
-        </div>
-      </div>
-    </section>
+  <!-- Certificate preview: image is loaded only after clicking -->
+  <div class="certificate-preview" id="certificatePreview" hidden>
+    <div class="certificate-preview-header">
+      <h3 id="certificateTitle">Certificate Preview</h3>
+      <button type="button" id="closeCertificate" class="close-certificate">
+        Close
+      </button>
+    </div>
 
-    <!-- CV -->
-    <section class="section cv-section" id="cv">
-      <div class="container">
+    <img id="certificateImage"
+         src=""
+         alt="Selected certificate"
+         decoding="async">
 
-        <div class="cv-panel">
-          <div class="cv-copy">
-            <span class="eyebrow">MY PROFESSIONAL PROFILE</span>
-            <h2>Explore My <span>Curriculum Vitae</span></h2>
-            <p>
-              Review my academic background, accounting experience,
-              technical skills, training and selected projects.
-              The CV opens in a dedicated mobile-friendly PDF viewer.
-            </p>
-
-            <div class="cv-actions">
-              <a href="viewer.html" class="btn btn-primary">
-                View CV
-              </a>
-
-              <a href="Dawit_Birhanu_Mulu_CV.pdf"
-                 class="btn btn-outline"
-                 download>
-                Download PDF
-              </a>
-            </div>
-          </div>
-
-          <div class="cv-document-icon" aria-hidden="true">
-            <span>PDF</span>
-            <strong>CV</strong>
-          </div>
-        </div>
-
-      </div>
-    </section>
+    <a id="openCertificate"
+       href="#"
+       target="_blank"
+       rel="noopener">
+      Open image in new tab
+    </a>
+  </div>
+</section>
 
     <!-- CONTACT -->
     <section class="section contact-section" id="contact">
